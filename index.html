@@ -3,786 +3,747 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AL NIMRA | Luxury Saudi Imported Abayas & Boutique</title>
+  <title>AL NIMRA | Luxury Saudi Imported Abayas &amp; Boutique</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: Georgia, "Times New Roman", serif;
       background: #ececec;
       color: #1f2328;
       padding: 16px 10px 30px;
+      line-height: 1.5;
     }
+
     .frame {
-      max-width: 120NN0px;
+      max-width: 1200px;
       margin: 0 auto;
-      background: #fff;
+      background: #ffffff;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
       border: 1px solid #d5d5d5;
     }
+
     .top-bar {
-      background: #e7eaee;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      color: #555;
-      border-bottom: 1px solid #d2d6dc;
-    }
-    .url {
-      background: #fff;
-      padding: 4px 12px;
-      border-radius: 6px;
-      border: 1px solid #cfd4dc;
-      width: 55%;
-      max-width: 480px;
-      text-align: center;
-    }
-    header {
-      background: #131c29;
-      color: #fff;
-      padding: 12px 22px;
+      background: #141416;
+      color: #f9fafb;
+      padding: 18px 24px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      font-family: Arial, sans-serif;
+      border-bottom: 3px solid #d4af37;
     }
-    .logo-box { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #c79c52; }
-    .logo-ar { font-size: 22px; font-weight: bold; color: #c79c52; }
-    .logo strong { display: block; font-family: Georgia, serif; font-size: 20px; letter-spacing: 1.5px; color: #c79c52; }
-    .logo span { display: block; font-size: 9px; color: #d8c7a8; letter-spacing: 2px; text-transform: uppercase; }
-    nav { display: flex; flex-wrap: wrap; gap: 16px; }
-    nav a { color: #e5e7eb; text-decoration: none; font-size: 12px; }
-    nav a.active, nav a:hover { color: #c79c52; }
-    .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .head-right input {
-      padding: 6px 10px;
-      border-radius: 5px;
-      border: none;
-      font-size: 12px;
-      width: 130px;
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
     }
-    .wa-top {
-      background: #fff;
-      color: #131c29;
-      text-decoration: none;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 7px 10px;
-      border-radius: 5px;
+
+    .brand-sub {
+      font-size: 13px;
+      color: #e5c158;
+      margin-top: 2px;
     }
+
+    .top-meta {
+      font-size: 13px;
+      color: #e5e7eb;
+      text-align: right;
+    }
+
     .hero {
-      background: linear-gradient(90deg, #f6efe3 0%, #ead9be 62%, #dec49c 100%);
-      padding: 36px 32px;
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 24px;
-      min-height: 310px;
-    }
-    .hero h1 {
-      font-size: 38px;
-      color: #8c6724;
-      line-height: 1.12;
-      max-width: 460px;
-      margin-bottom: 12px;
-    }
-    .hero p {
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      color: #3c3731;
-      max-width: 450px;
-      margin-bottom: 20px;
-    }
-    .btn-gold {
-      background: #c79c52;
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 5px;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      margin-right: 8px;
-      display: inline-block;
-    }
-    .btn-wa {
-      background: #22c55e;
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 5px;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      display: inline-block;
-    }
-    .hero-pic {
-      height: 230px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #efe2cc, #d9c099);
-      border: 1px solid #d5be98;
+      padding: 28px 24px;
+      background: linear-gradient(135deg, #1b1b1f 0%, #2c2820 100%);
+      color: #ffffff;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-      color: #755216;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      overflow: hidden;
-      position: relative;
+      gap: 18px;
     }
-    .hero-pic img { width: 100%; height: 100%; object-fit: cover; }
-    .badge {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      background: #fff;
-      color: #222;
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-family: Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: bold;
-      border-left: 3px solid #c79c52;
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #fff;
     }
-    .catalog {
+
+    .hero p {
+      font-size: 14px;
+      color: #e5e7eb;
+      max-width: 680px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    .hero-badge {
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid #d4af37;
+      color: #f9e79f;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .section {
       padding: 24px;
-      background: #fafafa;
-      font-family: Arial, sans-serif;
     }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .pill {
-      background: #fff;
-      border: 1px solid #ddd5c7;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
     }
-    .pill.active { background: #ead9be; border-color: #c79c52; color: #755216; }
-    .grid {
+
+    .section-head h2 {
+      font-size: 22px;
+      color: #111827;
+    }
+
+    .section-head span {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
     }
+
     .card {
-      background: #fff;
-      border: 1px solid #e5dfd5;
-      border-radius: 8px;
-      padding: 10px;
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .pic-box {
-      height: 250px;
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: linear-gradient(145deg, #f4ece0, #e3d2b6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px;
-      color: #7a581c;
-      font-weight: bold;
-      font-size: 13px;
       margin-bottom: 10px;
-      overflow: hidden;
+      width: fit-content;
     }
-    .pic-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .title { font-size: 13px; font-weight: bold; margin-bottom: 3px; }
-    .stars { color: #c79c52; font-size: 12px; margin-bottom: 4px; }
-    .price { font-size: 13px; font-weight: bold; margin-bottom: 10px; }
-    .order-btn {
+
+    .card h3 {
+      font-size: 18px;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 10px;
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
       margin-top: auto;
-      background: #22c55e;
-      color: #fff;
-      text-decoration: none;
-      text-align: center;
-      padding: 8px;
-      border-radius: 5px;
-      font-size: 11.5px;
-      font-weight: bold;
     }
-    .why {
-      padding: 20px 24px 26px;
-      background: #fff;
-      border-top: 1px solid #ece6dc;
-      font-family: Arial, sans-serif;
+
+    .footer {
+      background: #141416;
+      color: #d1d5db;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      border-top: 2px solid #d4af37;
     }
-    .why h2 { font-family: Georgia, serif; font-size: 20px; margin-bottom: 14px; }
-    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size: 12px; font-weight: bold; }
-    footer {
-      background: #131c29;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 12px;
-      font-family: Arial, sans-serif;
-      font-size: 11.5px;
-    }
-    footer span { color: #c79c52; }
-    .float-btn {
+
+    /* Cart & Checkout Styles */
+    #an-cart-fab {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      background: #22c55e;
+      z-index: 9998;
+      background: #18181b;
       color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 25px;
-      font-family: Arial, sans-serif;
+      border: 1px solid #d4af37;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #an-cart-fab span.an-badge {
+      background: #d4af37;
+      color: #111;
+      border-radius: 999px;
+      padding: 2px 8px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
     }
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; }
-      .grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero h1 { font-size: 28px; }
+
+    .an-card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+      width: 100%;
     }
-    @media (max-width: 520px) {
-      .grid, .why-grid { grid-template-columns: 1fr; }
+
+    .an-add-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 8px;
+      background: #18181b;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .an-add-btn:hover {
+      background: #27272a;
+    }
+
+    .an-wa-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-sizing: border-box;
+    }
+
+    .an-wa-btn:hover {
+      background: #15803d;
+    }
+
+    #an-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 9999;
+      justify-content: flex-end;
+    }
+
+    #an-drawer-backdrop.open {
+      display: flex;
+    }
+
+    #an-drawer {
+      width: 100%;
+      max-width: 410px;
+      background: #ffffff;
+      color: #111827;
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .an-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .an-drawer-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    #an-close-drawer {
+      background: #f3f4f6;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .an-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+
+    .an-qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .an-qty-controls button {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .an-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 0;
+      border-top: 2px solid #111827;
+      margin-top: 8px;
+    }
+
+    .an-form-group {
+      margin-bottom: 10px;
+    }
+
+    .an-form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .an-form-group input,
+    .an-form-group textarea,
+    .an-form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      box-sizing: border-box;
+      background: #fff;
+    }
+
+    #an-bank-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: #fefce8;
+      border: 1px solid #facc15;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1f2937;
+    }
+
+    #an-bank-box.show {
+      display: block;
+    }
+
+    #an-place-order-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    #an-place-order-btn:hover {
+      background: #15803d;
+    }
+
+    #an-order-status {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 13px;
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="frame">
-    <div class="top-bar">
-      <span>● ● ●</span>
-      <div class="url">alnimraabayas.com</div>
-      <span>+</span>
-    </div>
-
-    <header>
-      <a href="#" class="logo-box">
-        <span class="logo-ar">النمرة</span>
-        <div class="logo">
-          <strong>AL NIMRA</strong>
-          <span>Abaya &amp; Boutique</span>
-        </div>
-      </a>
-      <nav>
-        <a href="#" class="active">Home</a>
-        <a href="#catalog">New Arrivals</a>
-        <a href="#catalog">Saudi Imported</a>
-        <a href="#catalog">Luxury Bridals</a>
-        <a href="#catalog">Daily Wear</a>
-        <a href="#why">About Us</a>
-        <a href="#why">Contact</a>
-      </nav>
-      <div class="head-right">
-        <input type="text" id="q" placeholder="Search" onkeyup="searchCards()">
-        <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum%20Al%20Nimra%20Abaya%20%26%20Boutique!%20Order%20karna%20hai." target="_blank" class="wa-top">Order on WhatsApp: 0339-7877084</a>
+    <header class="top-bar">
+      <div>
+        <div class="brand-title">AL NIMRA ABAYA</div>
+        <div class="brand-sub">Luxury Saudi Imported Abayas &amp; Boutique</div>
+      </div>
+      <div class="top-meta">
+        <div>Faisalabad, Pakistan</div>
+        <div>WhatsApp Orders: +92 339 7877084</div>
       </div>
     </header>
 
     <section class="hero">
       <div>
-        <h1>LUXURY SAUDI IMPORTED ABAYAS</h1>
-        <p>Premium Craftsmanship &amp; Elegant Fabrics Directly from Saudi Arabia</p>
-        <a href="#catalog" class="btn-gold">Shop Collection</a>
-        <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Mujhe%20Al%20Nimra%20Abayas%20ki%20collection%20dekhni%20hai." target="_blank" class="btn-wa">Order via WhatsApp</a>
-      </div>
-      <div class="hero-pic">
-        <img src="banner.jpg" alt="Al Nimra Boutique Faisalabad" onload="this.style.display='block'" onerror="this.style.display='none'">
-        <span>AL NIMRA BOUTIQUE<br>banner.jpg</span>
-        <div class="badge">Cash on Delivery | Faisalabad Boutique: 3rd Floor, Lyallpur Galleria</div>
-      </div>
-    </section>
-
-    <section class="catalog" id="catalog">
-      <div class="pills">
-        <button class="pill active" onclick="filterCards('all', this)">All Abayas</button>
-        <button class="pill" onclick="filterCards('saudi', this)">Saudi Imports</button>
-        <button class="pill" onclick="filterCards('wedding', this)">Wedding Edition</button>
-        <button class="pill" onclick="filterCards('embroidered', this)">Embroidered</button>
-        <button class="pill" onclick="filterCards('casual', this)">Casual Abayass</button>
-        <button class="pill" onclick="filterCards('hijab', this)">Niqabs &amp; Hijabs</button>
-      </div>
-
-      <div class="grid">
-        <div class="card" data-cat="saudi embroidered" data-name="Royal Saudi Silk Abaya">
-          <div class="pic-box"><img src="abaya1.jpg" alt="Royal Saudi Silk Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Royal Saudi Silk Abaya</span></div>
-          <div class="title">Royal Saudi Silk Abaya</div>
-          <div class="stars">★★★★★</div>
-          <div class="price">Rs. 12,500 PKR</div>
-          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Royal%20Saudi%20Silk%20Abaya%20(Rs.%2012,500%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
-        </div>
-
-        <div class="card" data-cat="saudi casual" data-name="Premium Velvet Trim Saudi Abaya">
-          <div class="pic-box"><img src="abaya2.jpg" alt="Premium Velvet Trim Saudi Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Velvet Trim Abaya</span></div>
-          <div class="title">Premium Velvet Trim Saudi Abaya</div>
-          <div class="price">Rs. 14,800 PKR</div>
-          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Premium%20Velvet%20Trim%20Saudi%20Abaya%20(Rs.%2014,800%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
-        </div>
-
-        <div class="card" data-cat="casual hijab" data-name="Luxury Medinah Crepe Abaya">
-          <div class="pic-box"><img src="abaya3.jpg" alt="Luxury Medinah Crepe Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Medinah Crepe Abaya</span></div>
-          <div class="title">Luxury Medinah Crepe Abaya</div>
-          <div class="price">Rs. 11,200 PKR</div>
-          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Luxury%20Medinah%20Crepe%20Abaya%20(Rs.%2011,200%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
-        </div>
-
-        <div class="card" data-cat="wedding embroidered saudi" data-name="Al-Nimra Bridal Saudi Abaya">
-          <div class="pic-box"><img src="abaya4.jpg" alt="Al-Nimra Bridal Saudi Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Bridal Saudi Abaya</span></div>
-          <div class="title">Al-Nimra Bridal Saudi Abaya</div>
-          <div class="price">Rs. 18,500 PKR</div>
-          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Al-Nimra%20Bridal%20Saudi%20Abaya%20(Rs.%2018,500%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
+        <h1>Modest Elegance Crafted for Everyday Grace</h1>
+        <p>
+          Explore our signature collection of flowing Saudi imported fabrics, fine finishes, and timeless abaya silhouettes with easy cart ordering on WhatsApp.
+        </p>
+        <div class="hero-badges">
+          <span class="hero-badge">Cash on Delivery</span>
+          <span class="hero-badge">Bank Transfer</span>
+          <span class="hero-badge">Direct WhatsApp Confirmation</span>
         </div>
       </div>
     </section>
 
-    <section class="why" id="why">
-      <h2>Why Choose Al Nimra Abaya?</h2>
-      <div class="why-grid">
-        <div>✓ 100% Original Saudi Imports</div>
-        <div>✓ Custom Tailoring &amp; Sizing</div>
-        <div>✓ Cash on Delivery</div>
-        <div>✓ Faisalabad Flagship Store</div>
+    <main class="section">
+      <div class="section-head">
+        <h2>Featured Abaya Collection</h2>
+        <span>Select items to add to your cart or order directly</span>
       </div>
-    </section>
 
-    <footer>
-      &copy; 2026 <span>AL NIMRA ABAYA &amp; BOUTIQUE</span> — 3rd Floor, Lyallpur Galleria, Faisalabad | WhatsApp: +92 339 7877084
+      <div class="products-grid">
+        <article class="card" data-name="Al-Nimra Bridal Saudi Abaya">
+          <span class="card-tag">Signature</span>
+          <h3>Al-Nimra Bridal Saudi Abaya</h3>
+          <p class="card-desc">Rich drape with delicate detailing for formal occasions and festive wear.</p>
+          <div class="card-price">PKR 18,500</div>
+        </article>
+
+        <article class="card" data-name="Luxury Medinah Crepe Abaya">
+          <span class="card-tag">Bestseller</span>
+          <h3>Luxury Medinah Crepe Abaya</h3>
+          <p class="card-desc">Lightweight, breathable fabric with a soft matte finish and clean cut.</p>
+          <div class="card-price">PKR 11,200</div>
+        </article>
+
+        <article class="card" data-name="Royal Nida Classic Abaya">
+          <span class="card-tag">Everyday</span>
+          <h3>Royal Nida Classic Abaya</h3>
+          <p class="card-desc">Smooth, flowing Saudi Nida abaya designed for comfort all day long.</p>
+          <div class="card-price">PKR 8,900</div>
+        </article>
+
+        <article class="card" data-name="Embroidered Farasha Abaya">
+          <span class="card-tag">New Arrival</span>
+          <h3>Embroidered Farasha Abaya</h3>
+          <p class="card-desc">Relaxed silhouette with refined sleeve work and matching dupatta.</p>
+          <div class="card-price">PKR 13,400</div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div>Al Nimra Abaya &amp; Boutique — Faisalabad</div>
+      <div>WhatsApp: +92 339 7877084</div>
     </footer>
   </div>
 
-  <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum%20Al%20Nimra%20Abaya%20%26%20Boutique!" target="_blank" class="float-btn">Chat &amp; Order</a>
+  <!-- Al Nimra Abaya - Add to Cart + Hidden Bank Details + WhatsApp -->
+  <button id="an-cart-fab" type="button" aria-label="Open Cart">
+    <span>Cart</span>
+    <span class="an-badge" id="an-cart-count">0</span>
+  </button>
+
+  <div id="an-drawer-backdrop" aria-hidden="true">
+    <div id="an-drawer">
+      <div class="an-drawer-head">
+        <h3>Your Order Cart</h3>
+        <button id="an-close-drawer" type="button">X</button>
+      </div>
+
+      <div id="an-cart-items"></div>
+
+      <div class="an-total-row">
+        <span>Total</span>
+        <span id="an-cart-total">PKR 0</span>
+      </div>
+
+      <form id="an-checkout-form">
+        <div class="an-form-group">
+          <label for="an-cust-name">Full Name *</label>
+          <input id="an-cust-name" type="text" required placeholder="Enter customer name" />
+        </div>
+        <div class="an-form-group">
+          <label for="an-cust-phone">Phone / WhatsApp *</label>
+          <input id="an-cust-phone" type="tel" required placeholder="03xx-xxxxxxx" />
+        </div>
+        <div class="an-form-group">
+          <label for="an-cust-address">Delivery Address &amp; City *</label>
+          <textarea id="an-cust-address" rows="2" required placeholder="House/Street, Area, City"></textarea>
+        </div>
+        <div class="an-form-group">
+          <label for="an-payment-method">Payment Method *</label>
+          <select id="an-payment-method">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+
+        <div id="an-bank-box">
+          <strong>Bank Transfer Selected:</strong><br />
+          Account details will be shared privately on WhatsApp after order confirmation.
+        </div>
+
+        <div class="an-form-group">
+          <label for="an-cust-note">Size / Note (Optional)</label>
+          <input id="an-cust-note" type="text" placeholder="e.g. Size 54, black color" />
+        </div>
+        <button id="an-place-order-btn" type="submit">Place Order on WhatsApp</button>
+      </form>
+
+      <div id="an-order-status"></div>
+    </div>
+  </div>
 
   <script>
-    function filterCards(cat, btn) {
-      document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.card').forEach(c => {
-        const cats = c.getAttribute('data-cat');
-        c.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+    (function () {
+      const WHATSAPP_NUMBER = "923397877084";
+      let cart = JSON.parse(localStorage.getItem("al_nimra_cart_v1") || "[]");
+
+      const fab = document.getElementById("an-cart-fab");
+      const countEl = document.getElementById("an-cart-count");
+      const backdrop = document.getElementById("an-drawer-backdrop");
+      const closeBtn = document.getElementById("an-close-drawer");
+      const itemsEl = document.getElementById("an-cart-items");
+      const totalEl = document.getElementById("an-cart-total");
+      const paymentEl = document.getElementById("an-payment-method");
+      const bankBox = document.getElementById("an-bank-box");
+      const formEl = document.getElementById("an-checkout-form");
+      const statusEl = document.getElementById("an-order-status");
+
+      function syncPaymentBox() {
+        if (paymentEl.value === "Bank Transfer") {
+          bankBox.classList.add("show");
+        } else {
+          bankBox.classList.remove("show");
+        }
+      }
+
+      paymentEl.addEventListener("change", syncPaymentBox);
+      syncPaymentBox();
+
+      function parsePrice(text) {
+        if (!text) return 0;
+        const match = text.replace(/,/g, "").match(/(\d{3,7})/);
+        return match ? parseInt(match[1], 10) : 0;
+      }
+
+      function makeWaLink(msg) {
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function saveCart() {
+        localStorage.setItem("al_nimra_cart_v1", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function addToCart(name, price) {
+        const existing = cart.find((item) => item.name === name);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ name, price, qty: 1 });
+        }
+        saveCart();
+        openDrawer();
+      }
+
+      window.changeAnQty = function (index, delta) {
+        if (!cart[index]) return;
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+        saveCart();
+      };
+
+      function renderCart() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        countEl.textContent = totalQty;
+        totalEl.textContent = "PKR " + totalPrice.toLocaleString();
+
+        if (cart.length === 0) {
+          itemsEl.innerHTML = '<p style="font-size:13px;color:#6b7280;">Your cart is empty. Click "Add to Cart" on any abaya.</p>';
+          return;
+        }
+
+        itemsEl.innerHTML = cart
+          .map(
+            (item, idx) => `
+            <div class="an-item">
+              <div>
+                <div style="font-weight:600;">${item.name}</div>
+                <div style="color:#4b5563;">${item.price > 0 ? "PKR " + item.price.toLocaleString() + " each" : "Price on WhatsApp"}</div>
+              </div>
+              <div class="an-qty-controls">
+                <button type="button" onclick="changeAnQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeAnQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      function openDrawer() {
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+      }
+
+      function closeDrawer() {
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+      }
+
+      fab.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) closeDrawer();
       });
-    }
-    function searchCards() {
-      const val = document.getElementById('q').value.toLowerCase();
-      document.querySelectorAll('.card').forEach(c => {
-        const name = c.getAttribute('data-name').toLowerCase();
-        c.style.display = name.includes(val) ? 'flex' : 'none';
-      });
-    }
-  </script>
-<style>
-  #an-cart-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 9998;
-    background: #18181b;
-    color: #fff;
-    border: 1px solid #d4af37;
-    border-radius: 999px;
-    padding: 12px 18px;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  #an-cart-fab span.an-badge {
-    background: #d4af37;
-    color: #111;
-    border-radius: 999px;
-    padding: 2px 8px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .an-card-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 10px;
-    width: 100%;
-  }
-  .an-add-btn {
-    width: 100%;
-    padding: 8px 10px;
-    border: none;
-    border-radius: 8px;
-    background: #18181b;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .an-add-btn:hover {
-    background: #27272a;
-  }
-  .an-wa-btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    width: 100%;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: #16a34a;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    box-sizing: border-box;
-  }
-  .an-wa-btn:hover {
-    background: #15803d;
-  }
-  #an-drawer-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 9999;
-    justify-content: flex-end;
-  }
-  #an-drawer-backdrop.open {
-    display: flex;
-  }
-  #an-drawer {
-    width: 100%;
-    max-width: 410px;
-    background: #ffffff;
-    color: #111827;
-    height: 100%;
-    overflow-y: auto;
-    padding: 20px;
-    box-sizing: border-box;
-    font-family: system-ui, -apple-system, sans-serif;
-    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
-  }
-  .an-drawer-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #e5e7eb;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-  }
-  .an-drawer-head h3 {
-    margin: 0;
-    font-size: 18px;
-  }
-  #an-close-drawer {
-    background: #f3f4f6;
-    border: none;
-    border-radius: 8px;
-    padding: 6px 10px;
-    cursor: pointer;
-    font-weight: 700;
-  }
-  .an-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 13px;
-  }
-  .an-qty-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .an-qty-controls button {
-    width: 24px;
-    height: 24px;
-    border: 1px solid #d1d5db;
-    background: #fff;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 700;
-  }
-  .an-total-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 16px;
-    font-weight: 700;
-    padding: 14px 0;
-    border-top: 2px solid #111827;
-    margin-top: 8px;
-  }
-  .an-form-group {
-    margin-bottom: 10px;
-  }
-  .an-form-group label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .an-form-group input,
-  .an-form-group textarea {
-    width: 100%;
-    padding: 9px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 13px;
-    box-sizing: border-box;
-  }
-  #an-place-order-btn {
-    width: 100%;
-    padding: 11px;
-    border: none;
-    border-radius: 8px;
-    background: #16a34a;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
-  }
-  #an-place-order-btn:hover {
-    background: #15803d;
-  }
-  #an-order-status {
-    margin-top: 12px;
-    padding: 10px;
-    border-radius: 8px;
-    background: #f0fdf4;
-    border: 1px solid #86efac;
-    color: #166534;
-    font-size: 13px;
-    display: none;
-  }
-</style>
 
-<button id="an-cart-fab" type="button" aria-label="Open Cart">
-  <span>Cart</span>
-  <span class="an-badge" id="an-cart-count">0</span>
-</button>
+      function attachCardButtons() {
+        const cards = Array.from(document.querySelectorAll(".card, article, .product-card"));
+        const done = new Set();
 
-<div id="an-drawer-backdrop" aria-hidden="true">
-  <div id="an-drawer">
-    <div class="an-drawer-head">
-      <h3>Your Order Cart</h3>
-      <button id="an-close-drawer" type="button">X</button>
-    </div>
+        cards.forEach((card, index) => {
+          if (!card || done.has(card) || card.querySelector(".an-card-actions")) return;
+          const heading = card.querySelector("h2, h3, h4");
+          const rawTitle = (
+            (heading ? heading.textContent : "") ||
+            card.getAttribute("data-name") ||
+            card.innerText ||
+            ""
+          ).trim();
+          const cleanTitle = rawTitle.split("\n")[0].trim() || `Abaya Item #${index + 1}`;
+          const price = parsePrice(card.innerText || "");
 
-    <div id="an-cart-items"></div>
+          const box = document.createElement("div");
+          box.className = "an-card-actions";
 
-    <div class="an-total-row">
-      <span>Total</span>
-      <span id="an-cart-total">PKR 0</span>
-    </div>
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "an-add-btn";
+          addBtn.textContent = "Add to Cart";
+          addBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            addToCart(cleanTitle, price);
+          });
 
-    <form id="an-checkout-form">
-      <div class="an-form-group">
-        <label for="an-cust-name">Full Name *</label>
-        <input id="an-cust-name" type="text" required placeholder="Enter customer name" />
-      </div>
-      <div class="an-form-group">
-        <label for="an-cust-phone">Phone / WhatsApp *</label>
-        <input id="an-cust-phone" type="tel" required placeholder="03xx-xxxxxxx" />
-      </div>
-      <div class="an-form-group">
-        <label for="an-cust-address">Delivery Address & City *</label>
-        <textarea id="an-cust-address" rows="2" required placeholder="House/Street, Area, City"></textarea>
-      </div>
-      <div class="an-form-group">
-        <label for="an-cust-note">Size / Note (Optional)</label>
-        <input id="an-cust-note" type="text" placeholder="e.g. Size 54, black color" />
-      </div>
-      <button id="an-place-order-btn" type="submit">Place Order on WhatsApp</button>
-    </form>
+          const waBtn = document.createElement("a");
+          waBtn.className = "an-wa-btn";
+          waBtn.target = "_blank";
+          waBtn.rel = "noopener";
+          waBtn.textContent = "Order via WhatsApp";
+          waBtn.href = makeWaLink(
+            `Assalam-o-Alaikum, I want to order: ${cleanTitle}` + (price > 0 ? ` (PKR ${price.toLocaleString()})` : "")
+          );
 
-    <div id="an-order-status"></div>
-  </div>
-</div>
+          box.appendChild(addBtn);
+          box.appendChild(waBtn);
+          card.appendChild(box);
+          done.add(card);
+        });
+      }
 
-<script>
-(function () {
-  const WHATSAPP_NUMBER = "923397877084";
-  let cart = JSON.parse(localStorage.getItem("al_nimra_cart_v1") || "[]");
-
-  const fab = document.getElementById("an-cart-fab");
-  const countEl = document.getElementById("an-cart-count");
-  const backdrop = document.getElementById("an-drawer-backdrop");
-  const closeBtn = document.getElementById("an-close-drawer");
-  const itemsEl = document.getElementById("an-cart-items");
-  const totalEl = document.getElementById("an-cart-total");
-  const formEl = document.getElementById("an-checkout-form");
-  const statusEl = document.getElementById("an-order-status");
-
-  function parsePrice(text) {
-    if (!text) return 0;
-    const match = text.replace(/,/g, "").match(/(\d{3,7})/);
-    return match ? parseInt(match[1], 10) : 0;
-  }
-
-  function makeWaLink(msg) {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  }
-
-  function saveCart() {
-    localStorage.setItem("al_nimra_cart_v1", JSON.stringify(cart));
-    renderCart();
-  }
-
-  function addToCart(name, price) {
-    const existing = cart.find((item) => item.name === name);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      cart.push({ name, price, qty: 1 });
-    }
-    saveCart();
-    openDrawer();
-  }
-
-  window.changeAnQty = function (index, delta) {
-    if (!cart[index]) return;
-    cart[index].qty += delta;
-    if (cart[index].qty <= 0) {
-      cart.splice(index, 1);
-    }
-    saveCart();
-  };
-
-  function renderCart() {
-    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-    const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-    countEl.textContent = totalQty;
-    totalEl.textContent = "PKR " + totalPrice.toLocaleString();
-
-    if (cart.length === 0) {
-      itemsEl.innerHTML = '<p style="font-size:13px;color:#6b7280;">Your cart is empty. Click "Add to Cart" on any abaya.</p>';
-      return;
-    }
-
-    itemsEl.innerHTML = cart
-      .map(
-        (item, idx) => `
-        <div class="an-item">
-          <div>
-            <div style="font-weight:600;">${item.name}</div>
-            <div style="color:#4b5563;">${item.price > 0 ? "PKR " + item.price.toLocaleString() + " each" : "Price on WhatsApp"}</div>
-          </div>
-          <div class="an-qty-controls">
-            <button type="button" onclick="changeAnQty(${idx}, -1)">-</button>
-            <span>${item.qty}</span>
-            <button type="button" onclick="changeAnQty(${idx}, 1)">+</button>
-          </div>
-        </div>
-      `
-      )
-      .join("");
-  }
-
-  function openDrawer() {
-    backdrop.classList.add("open");
-    backdrop.setAttribute("aria-hidden", "false");
-  }
-
-  function closeDrawer() {
-    backdrop.classList.remove("open");
-    backdrop.setAttribute("aria-hidden", "true");
-  }
-
-  fab.addEventListener("click", openDrawer);
-  closeBtn.addEventListener("click", closeDrawer);
-  backdrop.addEventListener("click", function (e) {
-    if (e.target === backdrop) closeDrawer();
-  });
-
-  function attachCardButtons() {
-    const cards = Array.from(document.querySelectorAll(".card, article, .product-card"));
-    const done = new Set();
-
-    cards.forEach((card, index) => {
-      if (!card || done.has(card) || card.querySelector(".an-card-actions")) return;
-      const heading = card.querySelector("h2, h3, h4");
-      const rawTitle = (
-        (heading ? heading.textContent : "") ||
-        card.getAttribute("data-name") ||
-        card.innerText ||
-        ""
-      ).trim();
-      const cleanTitle = rawTitle.split("\n")[0].trim() || `Abaya Item #${index + 1}`;
-      const price = parsePrice(card.innerText || "");
-
-      const box = document.createElement("div");
-      box.className = "an-card-actions";
-
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "an-add-btn";
-      addBtn.textContent = "Add to Cart";
-      addBtn.addEventListener("click", function (e) {
+      formEl.addEventListener("submit", function (e) {
         e.preventDefault();
-        e.stopPropagation();
-        addToCart(cleanTitle, price);
+        if (cart.length === 0) {
+          alert("Please add at least one abaya to the cart first.");
+          return;
+        }
+
+        const name = document.getElementById("an-cust-name").value.trim();
+        const phone = document.getElementById("an-cust-phone").value.trim();
+        const address = document.getElementById("an-cust-address").value.trim();
+        const payment = paymentEl.value;
+        const note = document.getElementById("an-cust-note").value.trim();
+        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        const lines = cart.map((item, i) => {
+          const sub = item.price * item.qty;
+          return `${i + 1}. ${item.name} x${item.qty}` + (sub > 0 ? ` = PKR ${sub.toLocaleString()}` : ` (Price on WhatsApp)`);
+        });
+
+        const paymentLine =
+          payment === "Bank Transfer"
+            ? `*Payment:* Bank Transfer (Details to be shared on WhatsApp)\n`
+            : `*Payment:* ${payment}\n`;
+
+        const message =
+          `*New Order - Al Nimra Abaya*\n` +
+          `--------------------------\n` +
+          `*Customer:* ${name}\n` +
+          `*Phone:* ${phone}\n` +
+          `*Address:* ${address}\n` +
+          paymentLine +
+          (note ? `*Size/Note:* ${note}\n` : ``) +
+          `--------------------------\n` +
+          `*Items:*\n${lines.join("\n")}\n` +
+          `--------------------------\n` +
+          `*Total Amount:* ${totalPrice > 0 ? "PKR " + totalPrice.toLocaleString() : "Confirm on WhatsApp"}`;
+
+        const waUrl = makeWaLink(message);
+        statusEl.style.display = "block";
+        statusEl.innerHTML = `Order slip ready! <a href="${waUrl}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Click here if WhatsApp did not open</a>`;
+
+        window.open(waUrl, "_blank", "noopener");
       });
 
-      const waBtn = document.createElement("a");
-      waBtn.className = "an-wa-btn";
-      waBtn.target = "_blank";
-      waBtn.rel = "noopener";
-      waBtn.textContent = "Order via WhatsApp";
-      waBtn.href = makeWaLink(
-        `Assalam-o-Alaikum, I want to order: ${cleanTitle}` + (price > 0 ? ` (PKR ${price.toLocaleString()})` : "")
-      );
-
-      box.appendChild(addBtn);
-      box.appendChild(waBtn);
-      card.appendChild(box);
-      done.add(card);
-    });
-  }
-
-  formEl.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (cart.length === 0) {
-      alert("Please add at least one abaya to the cart first.");
-      return;
-    }
-
-    const name = document.getElementById("an-cust-name").value.trim();
-    const phone = document.getElementById("an-cust-phone").value.trim();
-    const address = document.getElementById("an-cust-address").value.trim();
-    const note = document.getElementById("an-cust-note").value.trim();
-    const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-    const lines = cart.map((item, i) => {
-      const sub = item.price * item.qty;
-      return `${i + 1}. ${item.name} x${item.qty}` + (sub > 0 ? ` = PKR ${sub.toLocaleString()}` : ` (Price on WhatsApp)`);
-    });
-
-    const message =
-      `*New Order - Al Nimra Abaya*\n` +
-      `--------------------------\n` +
-      `*Customer:* ${name}\n` +
-      `*Phone:* ${phone}\n` +
-      `*Address:* ${address}\n` +
-      (note ? `*Size/Note:* ${note}\n` : ``) +
-      `--------------------------\n` +
-      `*Items:*\n${lines.join("\n")}\n` +
-      `--------------------------\n` +
-      `*Total Amount:* ${totalPrice > 0 ? "PKR " + totalPrice.toLocaleString() : "Confirm on WhatsApp"}`;
-
-    const waUrl = makeWaLink(message);
-    statusEl.style.display = "block";
-    statusEl.innerHTML = `Order slip ready! <a href="${waUrl}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Click here if WhatsApp did not open</a>`;
-
-    window.open(waUrl, "_blank", "noopener");
-  });
-
-  attachCardButtons();
-  renderCart();
-})();
-</script>
+      attachCardButtons();
+      renderCart();
+    })();
+  </script>
 </body>
 </html>
