@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL NIMRA | Luxury Saudi Imported Abayas & Boutique</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #ececec;
+      color: #1f2328;
+      padding: 16px 10px 30px;
+    }
+    .frame {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+      border: 1px solid #d5d5d5;
+    }
+    .top-bar {
+      background: #e7eaee;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #555;
+      border-bottom: 1px solid #d2d6dc;
+    }
+    .url {
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid #cfd4dc;
+      width: 55%;
+      max-width: 480px;
+      text-align: center;
+    }
+    header {
+      background: #131c29;
+      color: #fff;
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: Arial, sans-serif;
+    }
+    .logo-box { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #c79c52; }
+    .logo-ar { font-size: 22px; font-weight: bold; color: #c79c52; }
+    .logo strong { display: block; font-family: Georgia, serif; font-size: 20px; letter-spacing: 1.5px; color: #c79c52; }
+    .logo span { display: block; font-size: 9px; color: #d8c7a8; letter-spacing: 2px; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; }
+    nav a { color: #e5e7eb; text-decoration: none; font-size: 12px; }
+    nav a.active, nav a:hover { color: #c79c52; }
+    .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .head-right input {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 12px;
+      width: 130px;
+    }
+    .wa-top {
+      background: #fff;
+      color: #131c29;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+    .hero {
+      background: linear-gradient(90deg, #f6efe3 0%, #ead9be 62%, #dec49c 100%);
+      padding: 36px 32px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 24px;
+      min-height: 310px;
+    }
+    .hero h1 {
+      font-size: 38px;
+      color: #8c6724;
+      line-height: 1.12;
+      max-width: 460px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #3c3731;
+      max-width: 450px;
+      margin-bottom: 20px;
+    }
+    .btn-gold {
+      background: #c79c52;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 8px;
+      display: inline-block;
+    }
+    .btn-wa {
+      background: #22c55e;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .hero-pic {
+      height: 230px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #efe2cc, #d9c099);
+      border: 1px solid #d5be98;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: #755216;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: #fff;
+      color: #222;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: bold;
+      border-left: 3px solid #c79c52;
+    }
+    .catalog {
+      padding: 24px;
+      background: #fafafa;
+      font-family: Arial, sans-serif;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pill {
+      background: #fff;
+      border: 1px solid #ddd5c7;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .pill.active { background: #ead9be; border-color: #c79c52; color: #755216; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5dfd5;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pic-box {
+      height: 250px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #f4ece0, #e3d2b6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: #7a581c;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .pic-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .title { font-size: 13px; font-weight: bold; margin-bottom: 3px; }
+    .stars { color: #c79c52; font-size: 12px; margin-bottom: 4px; }
+    .price { font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+    .order-btn {
+      margin-top: auto;
+      background: #22c55e;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: bold;
+    }
+    .why {
+      padding: 20px 24px 26px;
+      background: #fff;
+      border-top: 1px solid #ece6dc;
+      font-family: Arial, sans-serif;
+    }
+    .why h2 { font-family: Georgia, serif; font-size: 20px; margin-bottom: 14px; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size: 12px; font-weight: bold; }
+    footer {
+      background: #131c29;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 11.5px;
+    }
+    footer span { color: #c79c52; }
+    .float-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #22c55e;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 25px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 28px; }
+    }
+    @media (max-width: 520px) {
+      .grid, .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top-bar">
+      <span>● ● ●</span>
+      <div class="url">alnimraabayas.com</div>
+      <span>+</span>
+    </div>
+
+    <header>
+      <a href="#" class="logo-box">
+        <span class="logo-ar">النمرة</span>
+        <div class="logo">
+          <strong>AL NIMRA</strong>
+          <span>Abaya &amp; Boutique</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#" class="active">Home</a>
+        <a href="#catalog">New Arrivals</a>
+        <a href="#catalog">Saudi Imported</a>
+        <a href="#catalog">Luxury Bridals</a>
+        <a href="#catalog">Daily Wear</a>
+        <a href="#why">About Us</a>
+        <a href="#why">Contact</a>
+      </nav>
+      <div class="head-right">
+        <input type="text" id="q" placeholder="Search" onkeyup="searchCards()">
+        <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum%20Al%20Nimra%20Abaya%20%26%20Boutique!%20Order%20karna%20hai." target="_blank" class="wa-top">Order on WhatsApp: 0339-7877084</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>LUXURY SAUDI IMPORTED ABAYAS</h1>
+        <p>Premium Craftsmanship &amp; Elegant Fabrics Directly from Saudi Arabia</p>
+        <a href="#catalog" class="btn-gold">Shop Collection</a>
+        <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Mujhe%20Al%20Nimra%20Abayas%20ki%20collection%20dekhni%20hai." target="_blank" class="btn-wa">Order via WhatsApp</a>
+      </div>
+      <div class="hero-pic">
+        <img src="banner.jpg" alt="Al Nimra Boutique Faisalabad" onload="this.style.display='block'" onerror="this.style.display='none'">
+        <span>AL NIMRA BOUTIQUE<br>banner.jpg</span>
+        <div class="badge">Cash on Delivery | Faisalabad Boutique: 3rd Floor, Lyallpur Galleria</div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="pills">
+        <button class="pill active" onclick="filterCards('all', this)">All Abayas</button>
+        <button class="pill" onclick="filterCards('saudi', this)">Saudi Imports</button>
+        <button class="pill" onclick="filterCards('wedding', this)">Wedding Edition</button>
+        <button class="pill" onclick="filterCards('embroidered', this)">Embroidered</button>
+        <button class="pill" onclick="filterCards('casual', this)">Casual Abayass</button>
+        <button class="pill" onclick="filterCards('hijab', this)">Niqabs &amp; Hijabs</button>
+      </div>
+
+      <div class="grid">
+        <div class="card" data-cat="saudi embroidered" data-name="Royal Saudi Silk Abaya">
+          <div class="pic-box"><img src="abaya1.jpg" alt="Royal Saudi Silk Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Royal Saudi Silk Abaya</span></div>
+          <div class="title">Royal Saudi Silk Abaya</div>
+          <div class="stars">★★★★★</div>
+          <div class="price">Rs. 12,500 PKR</div>
+          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Royal%20Saudi%20Silk%20Abaya%20(Rs.%2012,500%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
+        </div>
+
+        <div class="card" data-cat="saudi casual" data-name="Premium Velvet Trim Saudi Abaya">
+          <div class="pic-box"><img src="abaya2.jpg" alt="Premium Velvet Trim Saudi Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Velvet Trim Abaya</span></div>
+          <div class="title">Premium Velvet Trim Saudi Abaya</div>
+          <div class="price">Rs. 14,800 PKR</div>
+          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Premium%20Velvet%20Trim%20Saudi%20Abaya%20(Rs.%2014,800%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
+        </div>
+
+        <div class="card" data-cat="casual hijab" data-name="Luxury Medinah Crepe Abaya">
+          <div class="pic-box"><img src="abaya3.jpg" alt="Luxury Medinah Crepe Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Medinah Crepe Abaya</span></div>
+          <div class="title">Luxury Medinah Crepe Abaya</div>
+          <div class="price">Rs. 11,200 PKR</div>
+          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Luxury%20Medinah%20Crepe%20Abaya%20(Rs.%2011,200%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
+        </div>
+
+        <div class="card" data-cat="wedding embroidered saudi" data-name="Al-Nimra Bridal Saudi Abaya">
+          <div class="pic-box"><img src="abaya4.jpg" alt="Al-Nimra Bridal Saudi Abaya" onload="this.style.display='block'" onerror="this.style.display='none'"><span>AL NIMRA<br>Bridal Saudi Abaya</span></div>
+          <div class="title">Al-Nimra Bridal Saudi Abaya</div>
+          <div class="price">Rs. 18,500 PKR</div>
+          <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum!%20Order%20karna%20hai:%20Al-Nimra%20Bridal%20Saudi%20Abaya%20(Rs.%2018,500%20PKR)" target="_blank" class="order-btn">Quick Order on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <h2>Why Choose Al Nimra Abaya?</h2>
+      <div class="why-grid">
+        <div>✓ 100% Original Saudi Imports</div>
+        <div>✓ Custom Tailoring &amp; Sizing</div>
+        <div>✓ Cash on Delivery</div>
+        <div>✓ Faisalabad Flagship Store</div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 <span>AL NIMRA ABAYA &amp; BOUTIQUE</span> — 3rd Floor, Lyallpur Galleria, Faisalabad | WhatsApp: +92 339 7877084
+    </footer>
+  </div>
+
+  <a href="https://wa.me/923397877084?text=Assalam-o-Alaikum%20Al%20Nimra%20Abaya%20%26%20Boutique!" target="_blank" class="float-btn">Chat &amp; Order</a>
+
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(c => {
+        const cats = c.getAttribute('data-cat');
+        c.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+      });
+    }
+    function searchCards() {
+      const val = document.getElementById('q').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(c => {
+        const name = c.getAttribute('data-name').toLowerCase();
+        c.style.display = name.includes(val) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
