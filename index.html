@@ -151,7 +151,7 @@
     </nav>
 
     <div class="top-right">
-      <button type="button" class="btn btn-dark" onclick="toggleAllEditors()">Tick Stock, Price &amp; Photo</button>
+      <button type="button" class="btn btn-dark" id="owner-all-btn" onclick="toggleAllEditors()" style="display:none;">Tick Stock, Price &amp; Photo</button>
       <button type="button" class="btn btn-gold" onclick="openDrawer()">Cart (<span id="bag-count">0</span>)</button>
     </div>
   </header>
@@ -258,6 +258,25 @@
       bank: "Bank Al Habib",
       iban: "PK14BAHL5602008100045401"
     };
+
+    function checkOwnerAccess() {
+      var h = (window.location.hash || "").toLowerCase();
+      var q = (window.location.search || "").toLowerCase();
+      return h.indexOf("owner") !== -1 || q.indexOf("owner=1") !== -1;
+    }
+
+    var isOwnerMode = checkOwnerAccess();
+    window.addEventListener("hashchange", function () {
+      isOwnerMode = checkOwnerAccess();
+      syncOwnerUi();
+      render();
+    });
+
+    function syncOwnerUi() {
+      var allBtn = document.getElementById("owner-all-btn");
+      if (allBtn) allBtn.style.display = isOwnerMode ? "inline-block" : "none";
+    }
+    syncOwnerUi();
 
     var SIZES = ["52", "54", "56", "58"];
     var COLORS = [
@@ -434,6 +453,20 @@
         var quickMsg = "Assalam-o-Alaikum Al Nimra Abayat & Boutique,\nQuick Order: " + p.name + "\nLength: " + s.size + "\nColour: " + s.color + "\nPrice: PKR " + p.price.toLocaleString();
         var photoInputVal = p.photo && p.photo.indexOf("data:image/") !== 0 ? p.photo : "";
 
+        var editorHtml = "";
+        if (isOwnerMode) {
+          editorHtml =
+            '<button type="button" class="ed-btn" onclick="toggleOne(\'' + p.id + "')\">" + (openBox[p.id] ? "Hide Stock, Price & Photo" : "Tick Sizes, Colours, Price & Photo") + "</button>" +
+            '<div class="ed-panel ' + (openBox[p.id] ? "open" : "") + '">' +
+            "<p>Price (PKR):</p>" +
+            '<div class="ed-row"><input id="pr-' + p.id + '" type="number" value="' + p.price + '" /><button type="button" class="btn btn-dark" onclick="savePr(\'' + p.id + "')\">Save</button></div>" +
+            "<p>Picture (Choose File or Link):</p>" +
+            '<div class="ed-row"><label class="pick-file">Choose Photo<input type="file" accept="image/*" onchange="pickFile(\'' + p.id + '\', this)" /></label><input id="im-' + p.id + '" type="text" value="' + photoInputVal + '" placeholder="photo.jpg or URL" /><button type="button" class="btn btn-dark" onclick="saveIm(\'' + p.id + "')\">Set</button></div>" +
+            "<p>Tick Lengths (52, 54, 56, 58):</p><div class=\"chk-grid\">" + szTicks + "</div>" +
+            "<p>Tick Colours (" + COLORS.length + "):</p><div class=\"chk-grid\">" + colTicks + "</div>" +
+            "</div>";
+        }
+
         html +=
           '<div class="card">' +
           '<div class="pic-box">' +
@@ -448,15 +481,7 @@
           '<div class="opt-lbl"><span>Length</span><span>' + s.size + '</span></div><div class="sizes">' + szBtns + "</div>" +
           '<div class="opt-lbl"><span>Colour (' + COLORS.length + ')</span><span>' + s.color + '</span></div><div class="colors">' + colBtns + "</div>" +
           '<div class="stock-box"><strong>Available Lengths:</strong> ' + (okSz.join(", ") || "None") + (noSz.length ? " | <strong>Out:</strong> " + noSz.join(", ") : "") + "<br/><strong>Available Colours:</strong> " + (okCol.join(", ") || "None") + (noCol.length ? " | <strong>Out:</strong> " + noCol.join(", ") : "") + "</div>" +
-          '<button type="button" class="ed-btn" onclick="toggleOne(\'' + p.id + "')\">" + (openBox[p.id] ? "Hide Stock, Price & Photo" : "Tick Sizes, Colours, Price & Photo") + "</button>" +
-          '<div class="ed-panel ' + (openBox[p.id] ? "open" : "") + '">' +
-          "<p>Price (PKR):</p>" +
-          '<div class="ed-row"><input id="pr-' + p.id + '" type="number" value="' + p.price + '" /><button type="button" class="btn btn-dark" onclick="savePr(\'' + p.id + "')\">Save</button></div>" +
-          "<p>Picture (Choose File or Link):</p>" +
-          '<div class="ed-row"><label class="pick-file">Choose Photo<input type="file" accept="image/*" onchange="pickFile(\'' + p.id + '\', this)" /></label><input id="im-' + p.id + '" type="text" value="' + photoInputVal + '" placeholder="photo.jpg or URL" /><button type="button" class="btn btn-dark" onclick="saveIm(\'' + p.id + "')\">Set</button></div>" +
-          "<p>Tick Lengths (52, 54, 56, 58):</p><div class=\"chk-grid\">" + szTicks + "</div>" +
-          "<p>Tick Colours (" + COLORS.length + "):</p><div class=\"chk-grid\">" + colTicks + "</div>" +
-          "</div>" +
+          editorHtml +
           '<div class="card-btns">' +
           '<button type="button" class="btn btn-dark" ' + (!okNow ? "disabled" : "") + ' onclick="addCart(\'' + p.id + "')\">" + (okNow ? "Add to Cart (" + s.size + ", " + s.color + ")" : "Out of Stock") + "</button>" +
           '<a class="btn btn-green" target="_blank" rel="noopener" href="' + waUrl(quickMsg) + '">Quick Order on WhatsApp</a>' +
@@ -592,4 +617,4 @@
     renderBag();
   </script>
 </body>
-</html>S
+</html>
