@@ -3,747 +3,593 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AL NIMRA | Luxury Saudi Imported Abayas &amp; Boutique</title>
+  <title>AL NIMRA — Luxury Saudi Imported Abayas &amp; Boutique</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, "Times New Roman", serif; background: #f3f1ed; color: #18181b; line-height: 1.5; }
+    .sans { font-family: "Segoe UI", Arial, sans-serif; }
 
-    body {
-      font-family: Georgia, "Times New Roman", serif;
-      background: #ececec;
-      color: #1f2328;
-      padding: 16px 10px 30px;
-      line-height: 1.5;
-    }
+    .top-bar { background: #141923; color: #e5e7eb; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid rgba(212,175,55,0.35); }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 23px; letter-spacing: 2px; font-weight: bold; color: #ffffff; line-height: 1.05; }
+    .brand-script { font-size: 16px; color: #e5c478; font-style: italic; }
+    .brand-sub { font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: #cbd5e1; }
 
-    .frame {
-      max-width: 1200px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
-      border: 1px solid #d5d5d5;
-    }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; }
+    .nav-links a { color: #e5e7eb; text-decoration: none; }
+    .nav-links a:hover { color: #e5c478; }
 
-    .top-bar {
-      background: #141416;
-      color: #f9fafb;
-      padding: 18px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 3px solid #d4af37;
-    }
-
-    .brand-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #ffffff;
-    }
-
-    .brand-sub {
-      font-size: 13px;
-      color: #e5c158;
-      margin-top: 2px;
-    }
-
-    .top-meta {
-      font-size: 13px;
-      color: #e5e7eb;
-      text-align: right;
-    }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 6px; padding: 8px 13px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: "Segoe UI", Arial, sans-serif; }
+    .btn-gold { background: #c59b47; color: #111318; }
+    .btn-dark { background: #232b3a; color: #fff; border: 1px solid #c59b47; }
+    .btn-green { background: #1d9a57; color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-green:hover { background: #168247; }
 
     .hero {
-      padding: 28px 24px;
-      background: linear-gradient(135deg, #1b1b1f 0%, #2c2820 100%);
-      color: #ffffff;
-      display: flex;
+      position: relative;
+      background: linear-gradient(90deg, rgba(247,242,232,0.96) 0%, rgba(247,242,232,0.88) 48%, rgba(20,25,35,0.35) 100%),
+                  linear-gradient(135deg, #d8ccb8 0%, #8f7b62 55%, #242936 100%);
+      padding: 54px 28px 64px;
+      border-bottom: 1px solid #dfd6c5;
+      overflow: hidden;
+    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 2; }
+    .hero-kicker { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #8c6724; font-weight: bold; margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; color: #16181d; max-width: 540px; margin-bottom: 12px; }
+    .hero p { font-size: 14px; color: #3f3f46; max-width: 470px; margin-bottom: 20px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-strip {
+      margin-top: 26px;
+      display: inline-flex;
+      gap: 14px;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .hero h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-
-    .hero p {
-      font-size: 14px;
-      color: #e5e7eb;
-      max-width: 680px;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      font-size: 12.5px;
-    }
-
-    .hero-badge {
-      background: rgba(212, 175, 55, 0.18);
-      border: 1px solid #d4af37;
-      color: #f9e79f;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .section {
-      padding: 24px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 18px;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 10px;
-    }
-
-    .section-head h2 {
-      font-size: 22px;
-      color: #111827;
-    }
-
-    .section-head span {
-      font-size: 13px;
-      color: #4b5563;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #fafafa;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #92400e;
-      background: #fef3c7;
-      padding: 3px 8px;
+      background: rgba(20, 25, 35, 0.88);
+      color: #f3e5ab;
+      padding: 8px 16px;
       border-radius: 6px;
-      margin-bottom: 10px;
-      width: fit-content;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      color: #111827;
-      margin-bottom: 6px;
-    }
-
-    .card-desc {
-      font-size: 13px;
-      color: #4b5563;
-      margin-bottom: 10px;
-    }
-
-    .card-price {
-      font-size: 16px;
-      font-weight: 700;
-      color: #111827;
-      margin-top: auto;
-    }
-
-    .footer {
-      background: #141416;
-      color: #d1d5db;
-      padding: 18px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      border-top: 2px solid #d4af37;
-    }
-
-    /* Cart & Checkout Styles */
-    #an-cart-fab {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 9998;
-      background: #18181b;
-      color: #fff;
-      border: 1px solid #d4af37;
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #an-cart-fab span.an-badge {
-      background: #d4af37;
-      color: #111;
-      border-radius: 999px;
-      padding: 2px 8px;
       font-size: 12px;
-      font-weight: 700;
+      border: 1px solid rgba(197,155,71,0.5);
     }
 
-    .an-card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 12px;
-      width: 100%;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 44px; }
 
-    .an-add-btn {
-      width: 100%;
-      padding: 9px 10px;
-      border: none;
-      border-radius: 8px;
-      background: #18181b;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .cat-tab { background: #fff; border: 1px solid #d6d0c4; color: #27272a; padding: 7px 14px; border-radius: 6px; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+    .cat-tab.active { background: #141923; color: #f3e5ab; border-color: #141923; }
 
-    .an-add-btn:hover {
-      background: #27272a;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 20px; }
+    .card { background: #ffffff; border: 1px solid #e2dcd0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
 
-    .an-wa-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 8px;
-      background: #16a34a;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      box-sizing: border-box;
-    }
+    .pic-box { position: relative; height: 225px; background: #18181b; overflow: hidden; }
+    .pic-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pic-top-badges { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: bold; }
+    .cat-pill { background: rgba(20,25,35,0.82); color: #f3e5ab; padding: 3px 9px; border-radius: 999px; }
+    .st-ok { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; }
+    .st-no { background: #fee2e2; color: #991b1b; padding: 3px 9px; border-radius: 999px; }
 
-    .an-wa-btn:hover {
-      background: #15803d;
-    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .p-title { font-size: 17px; font-weight: bold; color: #141923; margin-bottom: 3px; }
+    .stars { color: #d97706; font-size: 12px; margin-bottom: 4px; }
+    .p-price { font-size: 14.5px; font-weight: bold; color: #18181b; margin-bottom: 6px; }
+    .p-desc { font-size: 12px; color: #57534e; margin-bottom: 10px; }
 
-    #an-drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 9999;
-      justify-content: flex-end;
-    }
+    .opt-lbl { display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; color: #27272a; margin-bottom: 5px; }
+    .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+    .sz-btn { padding: 6px 2px; border-radius: 5px; border: 1px solid #cbd5e1; background: #fff; font-size: 11.5px; font-weight: bold; cursor: pointer; }
+    .sz-btn.active { background: #141923; color: #f3e5ab; border-color: #141923; }
+    .sz-btn.oos { background: #f4f4f5; color: #a1a1aa; text-decoration: line-through; cursor: not-allowed; }
 
-    #an-drawer-backdrop.open {
-      display: flex;
-    }
+    .colors { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .col-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #9ca3af; cursor: pointer; }
+    .col-btn.active { box-shadow: 0 0 0 2px #111, 0 0 0 3.5px #c59b47; transform: scale(1.08); }
+    .col-btn.oos { opacity: 0.35; cursor: not-allowed; }
 
-    #an-drawer {
-      width: 100%;
-      max-width: 410px;
-      background: #ffffff;
-      color: #111827;
-      height: 100%;
-      overflow-y: auto;
-      padding: 20px;
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, sans-serif;
-      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
-    }
+    .stock-box { background: #faf7f0; border: 1px solid #ebe2cf; border-radius: 7px; padding: 7px 9px; font-size: 11px; color: #3f3f46; margin-bottom: 8px; }
 
-    .an-drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
+    .ed-btn { width: 100%; padding: 6px; border-radius: 6px; border: 1px dashed #9c7a38; background: #fffdf7; color: #9c7a38; font-size: 11px; font-weight: bold; cursor: pointer; margin-bottom: 8px; }
+    .ed-panel { display: none; background: #f8f5ee; border: 1px solid #dfd3ba; border-radius: 7px; padding: 9px; margin-bottom: 8px; }
+    .ed-panel.open { display: block; }
+    .ed-panel p { font-size: 10.5px; font-weight: bold; margin: 6px 0 4px; }
+    .ed-row { display: flex; gap: 5px; margin-bottom: 6px; align-items: center; }
+    .ed-row input[type="number"], .ed-row input[type="text"] { flex: 1; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 11.5px; background: #fff; }
+    .pick-file { background: #fff; border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; cursor: pointer; }
+    .pick-file input { display: none; }
+    .chk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .chk { background: #fff; border: 1px solid #e5e7eb; padding: 3px 6px; border-radius: 5px; font-size: 10.5px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
 
-    .an-drawer-head h3 {
-      margin: 0;
-      font-size: 18px;
-    }
+    .card-btns { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+    .card-btns button:disabled { background: #d4d4d8; color: #71717a; cursor: not-allowed; }
 
-    #an-close-drawer {
-      background: #f3f4f6;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: 700;
-    }
+    .why-section { background: #ffffff; border-top: 1px solid #e2dcd0; border-bottom: 1px solid #e2dcd0; padding: 24px 20px; }
+    .why-inner { max-width: 1180px; margin: 0 auto; }
+    .why-inner h2 { font-size: 20px; margin-bottom: 14px; color: #141923; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; font-size: 13px; color: #3f3f46; }
+    .why-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #faf8f5; border: 1px solid #ece6da; }
 
-    .an-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 13px;
-    }
+    .footer { background: #141923; color: #cbd5e1; text-align: center; padding: 20px 16px; font-size: 12px; }
 
-    .an-qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 950; background: #1d9a57; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-weight: bold; font-size: 12.5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
 
-    .an-qty-controls button {
-      width: 24px;
-      height: 24px;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 700;
-    }
+    #drawer-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 9999; justify-content: flex-end; }
+    #drawer-bg.open { display: flex; }
+    #drawer { width: 100%; max-width: 420px; background: #fff; height: 100%; overflow-y: auto; padding: 20px; }
+    .d-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 12px; }
+    .c-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 12.5px; gap: 8px; }
+    .qty { display: flex; align-items: center; gap: 5px; }
+    .qty button { width: 22px; height: 22px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .total { display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding: 12px 0; border-top: 2px solid #141923; margin-top: 8px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; font-weight: bold; margin-bottom: 3px; }
+    .field input, .field textarea, .field select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; }
 
-    .an-total-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 14px 0;
-      border-top: 2px solid #111827;
-      margin-top: 8px;
-    }
-
-    .an-form-group {
-      margin-bottom: 10px;
-    }
-
-    .an-form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .an-form-group input,
-    .an-form-group textarea,
-    .an-form-group select {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 13px;
-      box-sizing: border-box;
-      background: #fff;
-    }
-
-    #an-bank-box {
-      display: none;
-      margin-bottom: 12px;
-      padding: 11px 12px;
-      border-radius: 8px;
-      background: #fefce8;
-      border: 1px solid #facc15;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #1f2937;
-    }
-
-    #an-bank-box.show {
-      display: block;
-    }
-
-    #an-place-order-btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      background: #16a34a;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    #an-place-order-btn:hover {
-      background: #15803d;
-    }
-
-    #an-order-status {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 8px;
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      color: #166534;
-      font-size: 13px;
-      display: none;
-    }
+    #bank-box { display: none; background: #141923; color: #fff; border: 1px solid #c59b47; border-radius: 9px; padding: 12px; margin-bottom: 10px; font-size: 12px; }
+    #bank-box.show { display: block; }
+    #transfer-panel { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #c59b47; }
+    #transfer-panel.open { display: block; }
+    .iban-box { background: #0d1117; border: 1px solid rgba(197,155,71,0.6); color: #f3e5ab; padding: 8px 10px; border-radius: 6px; margin: 6px 0 8px; font-size: 11.5px; word-break: break-all; }
+    #transfer-panel input { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid #c59b47; background: #0d1117; color: #fff; font-size: 12px; margin: 4px 0 8px; }
   </style>
 </head>
 <body>
-  <div class="frame">
-    <header class="top-bar">
+  <header class="top-bar" id="top">
+    <div class="brand-box">
       <div>
-        <div class="brand-title">AL NIMRA ABAYA</div>
-        <div class="brand-sub">Luxury Saudi Imported Abayas &amp; Boutique</div>
+        <div class="brand-title">AL NIMRA</div>
+        <div class="brand-sub">Abaya &amp; Boutique</div>
       </div>
-      <div class="top-meta">
-        <div>Faisalabad, Pakistan</div>
-        <div>WhatsApp Orders: +92 339 7877084</div>
+      <div class="brand-script">النمرة</div>
+    </div>
+
+    <nav class="nav-links sans">
+      <a href="#top">Home</a>
+      <a href="#catalogue">Saudi Imported</a>
+      <a href="#catalogue">Luxury Bridals</a>
+      <a href="#catalogue">Daily Wear</a>
+      <a href="#why-us">About Us</a>
+      <a href="#footer">Contact</a>
+    </nav>
+
+    <div class="top-right">
+      <button type="button" class="btn btn-dark" onclick="toggleAllEditors()">Tick Stock, Price &amp; Photo</button>
+      <button type="button" class="btn btn-gold" onclick="openDrawer()">Cart (<span id="bag-count">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker sans">Faisalabad Boutique &bull; Direct Saudi Imports</div>
+      <h1>LUXURY SAUDI IMPORTED ABAYAS</h1>
+      <p>Premium Craftsmanship &amp; Elegant Fabrics Directly from Saudi Arabia</p>
+      <div class="hero-btns">
+        <a href="#catalogue" class="btn btn-gold" style="text-decoration:none;">Shop Collection</a>
+        <a id="hero-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-green">Order via WhatsApp</a>
       </div>
-    </header>
-
-    <section class="hero">
-      <div>
-        <h1>Modest Elegance Crafted for Everyday Grace</h1>
-        <p>
-          Explore our signature collection of flowing Saudi imported fabrics, fine finishes, and timeless abaya silhouettes with easy cart ordering on WhatsApp.
-        </p>
-        <div class="hero-badges">
-          <span class="hero-badge">Cash on Delivery</span>
-          <span class="hero-badge">Bank Transfer</span>
-          <span class="hero-badge">Direct WhatsApp Confirmation</span>
-        </div>
+      <div class="hero-strip sans">
+        <span>Free Delivery Across Pakistan</span>
+        <span>|</span>
+        <span>Faisalabad Boutique</span>
+        <span>|</span>
+        <span>WhatsApp: +92 339 7877084</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <main class="section">
-      <div class="section-head">
-        <h2>Featured Abaya Collection</h2>
-        <span>Select items to add to your cart or order directly</span>
+  <main class="container" id="catalogue">
+    <div class="cat-tabs sans" id="cat-tabs">
+      <button type="button" class="cat-tab active" onclick="filterCat('All', this)">All Abayas</button>
+      <button type="button" class="cat-tab" onclick="filterCat('Saudi Imports', this)">Saudi Imports</button>
+      <button type="button" class="cat-tab" onclick="filterCat('Wedding Edition', this)">Wedding Edition</button>
+      <button type="button" class="cat-tab" onclick="filterCat('Daily Wear', this)">Daily Wear</button>
+    </div>
+
+    <div class="grid" id="product-list"></div>
+  </main>
+
+  <section class="why-section" id="why-us">
+    <div class="why-inner">
+      <h2>Why Choose Al Nimra Abaya?</h2>
+      <div class="why-grid sans">
+        <div class="why-item">&#10003; 100% Original Saudi Imports</div>
+        <div class="why-item">&#9986; Custom Tailoring &amp; Sizing (52–58)</div>
+        <div class="why-item">&#128179; Cash on Delivery &amp; Bank Transfer</div>
+        <div class="why-item">&#127978; Faisalabad Flagship Boutique</div>
       </div>
+    </div>
+  </section>
 
-      <div class="products-grid">
-        <article class="card" data-name="Al-Nimra Bridal Saudi Abaya">
-          <span class="card-tag">Signature</span>
-          <h3>Al-Nimra Bridal Saudi Abaya</h3>
-          <p class="card-desc">Rich drape with delicate detailing for formal occasions and festive wear.</p>
-          <div class="card-price">PKR 18,500</div>
-        </article>
+  <footer class="footer sans" id="footer">
+    <div><strong>Al Nimra Abayat &amp; Boutique</strong> — Faisalabad, Pakistan &bull; WhatsApp: +92 339 7877084</div>
+  </footer>
 
-        <article class="card" data-name="Luxury Medinah Crepe Abaya">
-          <span class="card-tag">Bestseller</span>
-          <h3>Luxury Medinah Crepe Abaya</h3>
-          <p class="card-desc">Lightweight, breathable fabric with a soft matte finish and clean cut.</p>
-          <div class="card-price">PKR 11,200</div>
-        </article>
+  <a id="float-wa-link" href="#" target="_blank" rel="noopener" class="wa-float sans">Chat &amp; Order</a>
 
-        <article class="card" data-name="Royal Nida Classic Abaya">
-          <span class="card-tag">Everyday</span>
-          <h3>Royal Nida Classic Abaya</h3>
-          <p class="card-desc">Smooth, flowing Saudi Nida abaya designed for comfort all day long.</p>
-          <div class="card-price">PKR 8,900</div>
-        </article>
-
-        <article class="card" data-name="Embroidered Farasha Abaya">
-          <span class="card-tag">New Arrival</span>
-          <h3>Embroidered Farasha Abaya</h3>
-          <p class="card-desc">Relaxed silhouette with refined sleeve work and matching dupatta.</p>
-          <div class="card-price">PKR 13,400</div>
-        </article>
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div>Al Nimra Abaya &amp; Boutique — Faisalabad</div>
-      <div>WhatsApp: +92 339 7877084</div>
-    </footer>
-  </div>
-
-  <!-- Al Nimra Abaya - Add to Cart + Hidden Bank Details + WhatsApp -->
-  <button id="an-cart-fab" type="button" aria-label="Open Cart">
-    <span>Cart</span>
-    <span class="an-badge" id="an-cart-count">0</span>
-  </button>
-
-  <div id="an-drawer-backdrop" aria-hidden="true">
-    <div id="an-drawer">
-      <div class="an-drawer-head">
+  <div id="drawer-bg">
+    <div id="drawer" class="sans">
+      <div class="d-head">
         <h3>Your Order Cart</h3>
-        <button id="an-close-drawer" type="button">X</button>
+        <button type="button" class="btn" onclick="closeDrawer()">X</button>
       </div>
+      <div id="cart-list"></div>
+      <div class="total"><span>Total</span><span id="cart-total">PKR 0</span></div>
 
-      <div id="an-cart-items"></div>
-
-      <div class="an-total-row">
-        <span>Total</span>
-        <span id="an-cart-total">PKR 0</span>
-      </div>
-
-      <form id="an-checkout-form">
-        <div class="an-form-group">
-          <label for="an-cust-name">Full Name *</label>
-          <input id="an-cust-name" type="text" required placeholder="Enter customer name" />
-        </div>
-        <div class="an-form-group">
-          <label for="an-cust-phone">Phone / WhatsApp *</label>
-          <input id="an-cust-phone" type="tel" required placeholder="03xx-xxxxxxx" />
-        </div>
-        <div class="an-form-group">
-          <label for="an-cust-address">Delivery Address &amp; City *</label>
-          <textarea id="an-cust-address" rows="2" required placeholder="House/Street, Area, City"></textarea>
-        </div>
-        <div class="an-form-group">
-          <label for="an-payment-method">Payment Method *</label>
-          <select id="an-payment-method">
+      <form id="order-form">
+        <div class="field"><label>Full Name *</label><input id="c-name" type="text" required placeholder="Customer Name" /></div>
+        <div class="field"><label>Phone / WhatsApp *</label><input id="c-phone" type="text" required placeholder="03xx-xxxxxxx" /></div>
+        <div class="field"><label>Address &amp; City *</label><textarea id="c-addr" rows="2" required placeholder="House, Street, Area, City"></textarea></div>
+        <div class="field">
+          <label>Payment Method *</label>
+          <select id="c-pay" onchange="onPayChange()">
             <option value="Cash on Delivery">Cash on Delivery</option>
             <option value="Bank Transfer">Bank Transfer</option>
           </select>
         </div>
 
-        <div id="an-bank-box">
-          <strong>Bank Transfer Selected:</strong><br />
-          Account details will be shared privately on WhatsApp after order confirmation.
+        <div id="bank-box">
+          <div style="color:#f3e5ab;font-weight:bold;margin-bottom:4px;">Al Nimra Abayat and Boutique</div>
+          <div>Partner Bank: <strong>Bank Al Habib</strong></div>
+          <button type="button" class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="toggleTransferBox()">
+            Transfer to Al Nimra Abayat and Boutique
+          </button>
+
+          <div id="transfer-panel">
+            <div class="iban-box">
+              <strong>Account Title:</strong> Al Nimra Abayat and Boutique<br />
+              <strong>Bank:</strong> Bank Al Habib<br />
+              <strong>IBAN:</strong> <span id="display-iban">PK14BAHL5602008100045401</span>
+            </div>
+            <label style="font-size:11px;color:#f3e5ab;">Transfer Amount (PKR)</label>
+            <input id="t-amt" type="number" min="1" placeholder="Enter Amount" />
+            <label style="font-size:11px;color:#f3e5ab;">Sender Name / Transfer Note (Optional)</label>
+            <input id="t-note" type="text" placeholder="e.g. Sent via Bank Al Habib / Raast" />
+          </div>
         </div>
 
-        <div class="an-form-group">
-          <label for="an-cust-note">Size / Note (Optional)</label>
-          <input id="an-cust-note" type="text" placeholder="e.g. Size 54, black color" />
-        </div>
-        <button id="an-place-order-btn" type="submit">Place Order on WhatsApp</button>
+        <div class="field"><label>Note (Optional)</label><input id="c-note" type="text" placeholder="Any special note..." /></div>
+        <button type="submit" class="btn btn-green" style="width:100%;padding:11px;">Confirm Order on WhatsApp</button>
       </form>
-
-      <div id="an-order-status"></div>
     </div>
   </div>
 
   <script>
-    (function () {
-      const WHATSAPP_NUMBER = "923397877084";
-      let cart = JSON.parse(localStorage.getItem("al_nimra_cart_v1") || "[]");
+    var WA = "923397877084";
+    var BOUTIQUE_BANK = {
+      title: "Al Nimra Abayat and Boutique",
+      bank: "Bank Al Habib",
+      iban: "PK14BAHL5602008100045401"
+    };
 
-      const fab = document.getElementById("an-cart-fab");
-      const countEl = document.getElementById("an-cart-count");
-      const backdrop = document.getElementById("an-drawer-backdrop");
-      const closeBtn = document.getElementById("an-close-drawer");
-      const itemsEl = document.getElementById("an-cart-items");
-      const totalEl = document.getElementById("an-cart-total");
-      const paymentEl = document.getElementById("an-payment-method");
-      const bankBox = document.getElementById("an-bank-box");
-      const formEl = document.getElementById("an-checkout-form");
-      const statusEl = document.getElementById("an-order-status");
+    var SIZES = ["52", "54", "56", "58"];
+    var COLORS = [
+      { name: "Jet Black", hex: "#141416" },
+      { name: "Charcoal Grey", hex: "#4b5563" },
+      { name: "Silver Ash", hex: "#9ca3af" },
+      { name: "Slate Blue", hex: "#475569" },
+      { name: "Midnight Navy", hex: "#1b2845" },
+      { name: "Royal Sapphire", hex: "#1d4ed8" },
+      { name: "Teal Green", hex: "#0f766e" },
+      { name: "Emerald Green", hex: "#134e3a" },
+      { name: "Olive Khaki", hex: "#5a633a" },
+      { name: "Mocha Brown", hex: "#5c4033" },
+      { name: "Espresso Dark", hex: "#332219" },
+      { name: "Caramel Tan", hex: "#b47b44" },
+      { name: "Pearl Beige", hex: "#d8c7b0" },
+      { name: "Champagne Gold", hex: "#c5a059" },
+      { name: "Burgundy Wine", hex: "#5e1926" },
+      { name: "Dusty Rose", hex: "#b87d82" }
+    ];
 
-      function syncPaymentBox() {
-        if (paymentEl.value === "Bank Transfer") {
-          bankBox.classList.add("show");
-        } else {
-          bankBox.classList.remove("show");
+    function buildSizes(outSizes) {
+      var s = {};
+      for (var i = 0; i < SIZES.length; i++) {
+        var sz = SIZES[i];
+        s[sz] = outSizes.indexOf(sz) === -1;
+      }
+      return s;
+    }
+
+    function buildColors(outList) {
+      var m = {};
+      for (var i = 0; i < COLORS.length; i++) {
+        var n = COLORS[i].name;
+        m[n] = outList.indexOf(n) === -1;
+      }
+      return m;
+    }
+
+    function makeArt(title, tone) {
+      var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="440" viewBox="0 0 540 440">' +
+        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + tone + '"/>' +
+        '<stop offset="100%" stop-color="#141923"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="540" height="440" fill="url(#bg)"/>' +
+        '<rect x="20" y="20" width="500" height="400" rx="10" fill="none" stroke="#c59b47" stroke-opacity="0.5" stroke-width="2"/>' +
+        '<text x="270" y="205" text-anchor="middle" fill="#f3e5ab" font-family="Georgia,serif" font-size="26" letter-spacing="3">AL NIMRA</text>' +
+        '<text x="270" y="242" text-anchor="middle" fill="#f9fafb" font-family="Arial,sans-serif" font-size="15">' + title + '</text>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    var items = [
+      { id: "p1", cat: "Saudi Imports", name: "Royal Saudi Silk Abaya", price: 12500, desc: "Rich Saudi silk finish with refined elegance.", photo: makeArt("Royal Saudi Silk Abaya", "#1f2430"), sizes: buildSizes(["58"]), colors: buildColors(["Silver Ash"]) },
+      { id: "p2", cat: "Wedding Edition", name: "Premium Velvet Trim Saudi Abaya", price: 14800, desc: "Luxury velvet border detailing for special occasions.", photo: makeArt("Premium Velvet Trim Abaya", "#2c231d"), sizes: buildSizes([]), colors: buildColors(["Royal Sapphire"]) },
+      { id: "p3", cat: "Daily Wear", name: "Luxury Medinah Crepe Abaya", price: 11200, desc: "Soft breathable Medinah crepe for daily comfort.", photo: makeArt("Luxury Medinah Crepe", "#2b2520"), sizes: buildSizes(["56"]), colors: buildColors(["Caramel Tan"]) },
+      { id: "p4", cat: "Wedding Edition", name: "Al-Nimra Bridal Saudi Abaya", price: 18500, desc: "Signature bridal couture abaya with graceful drape.", photo: makeArt("Al-Nimra Bridal Abaya", "#191c24"), sizes: buildSizes(["52"]), colors: buildColors(["Olive Khaki"]) }
+    ];
+
+    try {
+      var saved = JSON.parse(localStorage.getItem("an_final_store_v2") || "null");
+      if (saved) {
+        for (var i = 0; i < items.length; i++) {
+          if (saved[items[i].id]) {
+            if (saved[items[i].id].price) items[i].price = saved[items[i].id].price;
+            if (saved[items[i].id].photo) items[i].photo = saved[items[i].id].photo;
+            if (saved[items[i].id].sizes) {
+              var ms = buildSizes([]);
+              for (var sIdx = 0; sIdx < SIZES.length; sIdx++) {
+                var sk = SIZES[sIdx];
+                ms[sk] = typeof saved[items[i].id].sizes[sk] === "boolean" ? saved[items[i].id].sizes[sk] : items[i].sizes[sk];
+              }
+              items[i].sizes = ms;
+            }
+            if (saved[items[i].id].colors) {
+              var mc = buildColors([]);
+              for (var c = 0; c < COLORS.length; c++) {
+                var k = COLORS[c].name;
+                mc[k] = typeof saved[items[i].id].colors[k] === "boolean" ? saved[items[i].id].colors[k] : items[i].colors[k];
+              }
+              items[i].colors = mc;
+            }
+          }
         }
       }
+    } catch (e) {}
 
-      paymentEl.addEventListener("change", syncPaymentBox);
-      syncPaymentBox();
+    var bag = [];
+    try { bag = JSON.parse(localStorage.getItem("an_final_bag_v2") || "[]"); } catch (e) { bag = []; }
 
-      function parsePrice(text) {
-        if (!text) return 0;
-        const match = text.replace(/,/g, "").match(/(\d{3,7})/);
-        return match ? parseInt(match[1], 10) : 0;
+    var activeCat = "All";
+    var sel = {};
+    var openBox = {};
+    for (var i = 0; i < items.length; i++) {
+      sel[items[i].id] = { size: "54", color: "Jet Black" };
+      openBox[items[i].id] = false;
+    }
+
+    function persist() {
+      var o = {};
+      for (var i = 0; i < items.length; i++) {
+        o[items[i].id] = { price: items[i].price, photo: items[i].photo, sizes: items[i].sizes, colors: items[i].colors };
       }
+      try { localStorage.setItem("an_final_store_v2", JSON.stringify(o)); } catch (e) {}
+    }
 
-      function makeWaLink(msg) {
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      }
+    function persistBag() {
+      try { localStorage.setItem("an_final_bag_v2", JSON.stringify(bag)); } catch (e) {}
+      renderBag();
+    }
 
-      function saveCart() {
-        localStorage.setItem("al_nimra_cart_v1", JSON.stringify(cart));
-        renderCart();
-      }
+    function waUrl(txt) {
+      return "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
+    }
 
-      function addToCart(name, price) {
-        const existing = cart.find((item) => item.name === name);
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          cart.push({ name, price, qty: 1 });
+    document.getElementById("hero-wa-link").href = waUrl("Assalam-o-Alaikum Al Nimra Abayat & Boutique, I want to place an order.");
+    document.getElementById("float-wa-link").href = waUrl("Assalam-o-Alaikum Al Nimra Abayat & Boutique, I have a question.");
+    document.getElementById("display-iban").textContent = BOUTIQUE_BANK.iban;
+
+    window.filterCat = function (cat, btn) {
+      activeCat = cat;
+      var tabs = document.querySelectorAll(".cat-tab");
+      for (var t = 0; t < tabs.length; t++) tabs[t].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      render();
+    };
+
+    function render() {
+      var html = "";
+      for (var i = 0; i < items.length; i++) {
+        var p = items[i];
+        if (activeCat !== "All" && p.cat !== activeCat) continue;
+        var s = sel[p.id];
+
+        var okSz = [], noSz = [];
+        for (var a = 0; a < SIZES.length; a++) {
+          if (p.sizes[SIZES[a]]) okSz.push(SIZES[a]); else noSz.push(SIZES[a]);
         }
-        saveCart();
-        openDrawer();
-      }
-
-      window.changeAnQty = function (index, delta) {
-        if (!cart[index]) return;
-        cart[index].qty += delta;
-        if (cart[index].qty <= 0) {
-          cart.splice(index, 1);
+        var okCol = [], noCol = [];
+        for (var b = 0; b < COLORS.length; b++) {
+          if (p.colors[COLORS[b].name]) okCol.push(COLORS[b].name); else noCol.push(COLORS[b].name);
         }
-        saveCart();
+
+        var okNow = Boolean(p.sizes[s.size]) && Boolean(p.colors[s.color]);
+
+        var szBtns = "";
+        for (var x = 0; x < SIZES.length; x++) {
+          var sz = SIZES[x];
+          var isOk = Boolean(p.sizes[sz]);
+          szBtns += '<button type="button" class="sz-btn ' + (s.size === sz ? "active " : "") + (!isOk ? "oos" : "") + '" ' + (!isOk ? "disabled" : "") + ' onclick="pickSize(\'' + p.id + "','" + sz + "')\">" + sz + "</button>";
+        }
+
+        var colBtns = "";
+        for (var y = 0; y < COLORS.length; y++) {
+          var cl = COLORS[y];
+          var cOk = Boolean(p.colors[cl.name]);
+          colBtns += '<button type="button" class="col-btn ' + (s.color === cl.name ? "active " : "") + (!cOk ? "oos" : "") + '" style="background:' + cl.hex + ';" title="' + cl.name + '" ' + (!cOk ? "disabled" : "") + ' onclick="pickColor(\'' + p.id + "','" + cl.name + "')\"></button>";
+        }
+
+        var szTicks = "";
+        for (var m = 0; m < SIZES.length; m++) {
+          var sm = SIZES[m];
+          szTicks += '<label class="chk"><input type="checkbox" ' + (p.sizes[sm] ? "checked" : "") + ' onchange="setSz(\'' + p.id + "','" + sm + "',this.checked)\" />Length " + sm + "</label>";
+        }
+
+        var colTicks = "";
+        for (var n = 0; n < COLORS.length; n++) {
+          var cn = COLORS[n].name;
+          colTicks += '<label class="chk"><input type="checkbox" ' + (p.colors[cn] ? "checked" : "") + ' onchange="setCol(\'' + p.id + "','" + cn + "',this.checked)\" />" + cn + "</label>";
+        }
+
+        var quickMsg = "Assalam-o-Alaikum Al Nimra Abayat & Boutique,\nQuick Order: " + p.name + "\nLength: " + s.size + "\nColour: " + s.color + "\nPrice: PKR " + p.price.toLocaleString();
+        var photoInputVal = p.photo && p.photo.indexOf("data:image/") !== 0 ? p.photo : "";
+
+        html +=
+          '<div class="card">' +
+          '<div class="pic-box">' +
+          '<img src="' + p.photo + '" alt="' + p.name + '" />' +
+          '<div class="pic-top-badges sans"><span class="cat-pill">' + p.cat + '</span><span class="' + (okNow ? "st-ok" : "st-no") + '">' + (okNow ? "In Stock" : "Out of Stock") + "</span></div>" +
+          "</div>" +
+          '<div class="card-body sans">' +
+          '<div class="p-title">' + p.name + "</div>" +
+          '<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
+          '<div class="p-price">Rs. ' + p.price.toLocaleString() + " PKR</div>" +
+          '<div class="p-desc">' + p.desc + "</div>" +
+          '<div class="opt-lbl"><span>Length</span><span>' + s.size + '</span></div><div class="sizes">' + szBtns + "</div>" +
+          '<div class="opt-lbl"><span>Colour (' + COLORS.length + ')</span><span>' + s.color + '</span></div><div class="colors">' + colBtns + "</div>" +
+          '<div class="stock-box"><strong>Available Lengths:</strong> ' + (okSz.join(", ") || "None") + (noSz.length ? " | <strong>Out:</strong> " + noSz.join(", ") : "") + "<br/><strong>Available Colours:</strong> " + (okCol.join(", ") || "None") + (noCol.length ? " | <strong>Out:</strong> " + noCol.join(", ") : "") + "</div>" +
+          '<button type="button" class="ed-btn" onclick="toggleOne(\'' + p.id + "')\">" + (openBox[p.id] ? "Hide Stock, Price & Photo" : "Tick Sizes, Colours, Price & Photo") + "</button>" +
+          '<div class="ed-panel ' + (openBox[p.id] ? "open" : "") + '">' +
+          "<p>Price (PKR):</p>" +
+          '<div class="ed-row"><input id="pr-' + p.id + '" type="number" value="' + p.price + '" /><button type="button" class="btn btn-dark" onclick="savePr(\'' + p.id + "')\">Save</button></div>" +
+          "<p>Picture (Choose File or Link):</p>" +
+          '<div class="ed-row"><label class="pick-file">Choose Photo<input type="file" accept="image/*" onchange="pickFile(\'' + p.id + '\', this)" /></label><input id="im-' + p.id + '" type="text" value="' + photoInputVal + '" placeholder="photo.jpg or URL" /><button type="button" class="btn btn-dark" onclick="saveIm(\'' + p.id + "')\">Set</button></div>" +
+          "<p>Tick Lengths (52, 54, 56, 58):</p><div class=\"chk-grid\">" + szTicks + "</div>" +
+          "<p>Tick Colours (" + COLORS.length + "):</p><div class=\"chk-grid\">" + colTicks + "</div>" +
+          "</div>" +
+          '<div class="card-btns">' +
+          '<button type="button" class="btn btn-dark" ' + (!okNow ? "disabled" : "") + ' onclick="addCart(\'' + p.id + "')\">" + (okNow ? "Add to Cart (" + s.size + ", " + s.color + ")" : "Out of Stock") + "</button>" +
+          '<a class="btn btn-green" target="_blank" rel="noopener" href="' + waUrl(quickMsg) + '">Quick Order on WhatsApp</a>' +
+          "</div></div></div>";
+      }
+      document.getElementById("product-list").innerHTML = html;
+    }
+
+    window.pickSize = function (id, sz) { sel[id].size = sz; render(); };
+    window.pickColor = function (id, cl) { sel[id].color = cl; render(); };
+    window.toggleOne = function (id) { openBox[id] = !openBox[id]; render(); };
+    window.toggleAllEditors = function () {
+      var any = false;
+      for (var k in openBox) if (openBox[k]) any = true;
+      for (var i = 0; i < items.length; i++) openBox[items[i].id] = !any;
+      render();
+    };
+    window.setSz = function (id, sz, val) {
+      for (var i = 0; i < items.length; i++) if (items[i].id === id) items[i].sizes[sz] = val;
+      persist(); render();
+    };
+    window.setCol = function (id, cl, val) {
+      for (var i = 0; i < items.length; i++) if (items[i].id === id) items[i].colors[cl] = val;
+      persist(); render();
+    };
+    window.savePr = function (id) {
+      var v = parseInt(document.getElementById("pr-" + id).value, 10);
+      if (!v || v < 1) return;
+      for (var i = 0; i < items.length; i++) if (items[i].id === id) items[i].price = v;
+      for (var b = 0; b < bag.length; b++) if (bag[b].id === id) bag[b].price = v;
+      persist(); persistBag(); render();
+    };
+    window.pickFile = function (id, input) {
+      if (!input.files || !input.files[0]) return;
+      var r = new FileReader();
+      r.onload = function (ev) {
+        for (var i = 0; i < items.length; i++) if (items[i].id === id) items[i].photo = ev.target.result;
+        persist(); render();
       };
+      r.readAsDataURL(input.files[0]);
+    };
+    window.saveIm = function (id) {
+      var u = document.getElementById("im-" + id).value.trim();
+      if (!u) return;
+      for (var i = 0; i < items.length; i++) if (items[i].id === id) items[i].photo = u;
+      persist(); render();
+    };
 
-      function renderCart() {
-        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    window.addCart = function (id) {
+      var p = null;
+      for (var i = 0; i < items.length; i++) if (items[i].id === id) p = items[i];
+      if (!p) return;
+      var s = sel[id];
+      var key = id + "_" + s.size + "_" + s.color;
+      for (var j = 0; j < bag.length; j++) {
+        if (bag[j].key === key) { bag[j].qty += 1; persistBag(); openDrawer(); return; }
+      }
+      bag.push({ key: key, id: id, name: p.name, size: s.size, color: s.color, price: p.price, qty: 1 });
+      persistBag(); openDrawer();
+    };
+    window.chQty = function (idx, d) {
+      if (!bag[idx]) return;
+      bag[idx].qty += d;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      persistBag();
+    };
 
-        countEl.textContent = totalQty;
-        totalEl.textContent = "PKR " + totalPrice.toLocaleString();
+    function renderBag() {
+      var qty = 0, tot = 0;
+      for (var i = 0; i < bag.length; i++) { qty += bag[i].qty; tot += bag[i].price * bag[i].qty; }
+      document.getElementById("bag-count").textContent = qty;
+      document.getElementById("cart-total").textContent = "PKR " + tot.toLocaleString();
+      if (!bag.length) {
+        document.getElementById("cart-list").innerHTML = '<p style="font-size:12.5px;color:#6b7280;">Your cart is empty.</p>';
+        return;
+      }
+      var h = "";
+      for (var j = 0; j < bag.length; j++) {
+        var it = bag[j];
+        h += '<div class="c-item"><div><strong>' + it.name + '</strong><br/><span style="font-size:11.5px;color:#9c7a38;">Length ' + it.size + " | " + it.color + "</span></div>" +
+          '<div class="qty"><button type="button" onclick="chQty(' + j + ',-1)">-</button><span>' + it.qty + '</span><button type="button" onclick="chQty(' + j + ',1)">+</button></div></div>';
+      }
+      document.getElementById("cart-list").innerHTML = h;
+    }
 
-        if (cart.length === 0) {
-          itemsEl.innerHTML = '<p style="font-size:13px;color:#6b7280;">Your cart is empty. Click "Add to Cart" on any abaya.</p>';
-          return;
-        }
+    window.openDrawer = function () { document.getElementById("drawer-bg").classList.add("open"); };
+    window.closeDrawer = function () { document.getElementById("drawer-bg").classList.remove("open"); };
+    window.onPayChange = function () {
+      var isBank = document.getElementById("c-pay").value === "Bank Transfer";
+      document.getElementById("bank-box").classList.toggle("show", isBank);
+    };
+    window.toggleTransferBox = function () {
+      document.getElementById("transfer-panel").classList.toggle("open");
+      var tot = 0;
+      for (var i = 0; i < bag.length; i++) tot += bag[i].price * bag[i].qty;
+      if (tot > 0 && !document.getElementById("t-amt").value) document.getElementById("t-amt").value = tot;
+    };
 
-        itemsEl.innerHTML = cart
-          .map(
-            (item, idx) => `
-            <div class="an-item">
-              <div>
-                <div style="font-weight:600;">${item.name}</div>
-                <div style="color:#4b5563;">${item.price > 0 ? "PKR " + item.price.toLocaleString() + " each" : "Price on WhatsApp"}</div>
-              </div>
-              <div class="an-qty-controls">
-                <button type="button" onclick="changeAnQty(${idx}, -1)">-</button>
-                <span>${item.qty}</span>
-                <button type="button" onclick="changeAnQty(${idx}, 1)">+</button>
-              </div>
-            </div>
-          `
-          )
-          .join("");
+    document.getElementById("order-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!bag.length) { alert("Please add an abaya to the cart first."); return; }
+      var name = document.getElementById("c-name").value.trim();
+      var phone = document.getElementById("c-phone").value.trim();
+      var addr = document.getElementById("c-addr").value.trim();
+      var pay = document.getElementById("c-pay").value;
+      var note = document.getElementById("c-note").value.trim();
+      var amt = document.getElementById("t-amt").value;
+      var tnote = document.getElementById("t-note").value.trim();
+
+      var lines = [], tot = 0;
+      for (var i = 0; i < bag.length; i++) {
+        var sub = bag[i].price * bag[i].qty;
+        tot += sub;
+        lines.push((i + 1) + ". " + bag[i].name + " (Length " + bag[i].size + ", " + bag[i].color + ") x" + bag[i].qty + " = PKR " + sub.toLocaleString());
       }
 
-      function openDrawer() {
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
-      }
+      var msg =
+        "*NEW ORDER — AL NIMRA ABAYAT & BOUTIQUE*\n" +
+        "Customer: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Address: " + addr + "\n" +
+        "Payment: " + pay + (pay === "Bank Transfer" ? " (" + BOUTIQUE_BANK.title + " | " + BOUTIQUE_BANK.bank + " | IBAN: " + BOUTIQUE_BANK.iban + ")" : "") + "\n" +
+        (pay === "Bank Transfer" && amt ? "Transfer Amount: PKR " + Number(amt).toLocaleString() + "\n" : "") +
+        (pay === "Bank Transfer" && tnote ? "Transfer Note: " + tnote + "\n" : "") +
+        (note ? "Note: " + note + "\n" : "") +
+        "Items:\n" + lines.join("\n") + "\n" +
+        "Total: PKR " + tot.toLocaleString();
 
-      function closeDrawer() {
-        backdrop.classList.remove("open");
-        backdrop.setAttribute("aria-hidden", "true");
-      }
+      window.open(waUrl(msg), "_blank", "noopener");
+    });
 
-      fab.addEventListener("click", openDrawer);
-      closeBtn.addEventListener("click", closeDrawer);
-      backdrop.addEventListener("click", function (e) {
-        if (e.target === backdrop) closeDrawer();
-      });
-
-      function attachCardButtons() {
-        const cards = Array.from(document.querySelectorAll(".card, article, .product-card"));
-        const done = new Set();
-
-        cards.forEach((card, index) => {
-          if (!card || done.has(card) || card.querySelector(".an-card-actions")) return;
-          const heading = card.querySelector("h2, h3, h4");
-          const rawTitle = (
-            (heading ? heading.textContent : "") ||
-            card.getAttribute("data-name") ||
-            card.innerText ||
-            ""
-          ).trim();
-          const cleanTitle = rawTitle.split("\n")[0].trim() || `Abaya Item #${index + 1}`;
-          const price = parsePrice(card.innerText || "");
-
-          const box = document.createElement("div");
-          box.className = "an-card-actions";
-
-          const addBtn = document.createElement("button");
-          addBtn.type = "button";
-          addBtn.className = "an-add-btn";
-          addBtn.textContent = "Add to Cart";
-          addBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            addToCart(cleanTitle, price);
-          });
-
-          const waBtn = document.createElement("a");
-          waBtn.className = "an-wa-btn";
-          waBtn.target = "_blank";
-          waBtn.rel = "noopener";
-          waBtn.textContent = "Order via WhatsApp";
-          waBtn.href = makeWaLink(
-            `Assalam-o-Alaikum, I want to order: ${cleanTitle}` + (price > 0 ? ` (PKR ${price.toLocaleString()})` : "")
-          );
-
-          box.appendChild(addBtn);
-          box.appendChild(waBtn);
-          card.appendChild(box);
-          done.add(card);
-        });
-      }
-
-      formEl.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (cart.length === 0) {
-          alert("Please add at least one abaya to the cart first.");
-          return;
-        }
-
-        const name = document.getElementById("an-cust-name").value.trim();
-        const phone = document.getElementById("an-cust-phone").value.trim();
-        const address = document.getElementById("an-cust-address").value.trim();
-        const payment = paymentEl.value;
-        const note = document.getElementById("an-cust-note").value.trim();
-        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-        const lines = cart.map((item, i) => {
-          const sub = item.price * item.qty;
-          return `${i + 1}. ${item.name} x${item.qty}` + (sub > 0 ? ` = PKR ${sub.toLocaleString()}` : ` (Price on WhatsApp)`);
-        });
-
-        const paymentLine =
-          payment === "Bank Transfer"
-            ? `*Payment:* Bank Transfer (Details to be shared on WhatsApp)\n`
-            : `*Payment:* ${payment}\n`;
-
-        const message =
-          `*New Order - Al Nimra Abaya*\n` +
-          `--------------------------\n` +
-          `*Customer:* ${name}\n` +
-          `*Phone:* ${phone}\n` +
-          `*Address:* ${address}\n` +
-          paymentLine +
-          (note ? `*Size/Note:* ${note}\n` : ``) +
-          `--------------------------\n` +
-          `*Items:*\n${lines.join("\n")}\n` +
-          `--------------------------\n` +
-          `*Total Amount:* ${totalPrice > 0 ? "PKR " + totalPrice.toLocaleString() : "Confirm on WhatsApp"}`;
-
-        const waUrl = makeWaLink(message);
-        statusEl.style.display = "block";
-        statusEl.innerHTML = `Order slip ready! <a href="${waUrl}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Click here if WhatsApp did not open</a>`;
-
-        window.open(waUrl, "_blank", "noopener");
-      });
-
-      attachCardButtons();
-      renderCart();
-    })();
+    render();
+    renderBag();
   </script>
 </body>
-</html>
+</html>S
