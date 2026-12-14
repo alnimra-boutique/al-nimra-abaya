@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AL NIMRA — Abaya &amp; Boutique</title>
+  <meta name="description" content="AL NIMRA Abaya &amp; Boutique — Luxury Saudi imported abayas in sizes 52&quot; to 58&quot;, 12-picture suits, soft hijab caps, Cash on Delivery and Bank Transfer. Order on WhatsApp: +923397877084." />
+  <meta name="keywords" content="AL NIMRA, Al Nimra Abaya, Al Nimra Boutique, Saudi Abaya, Abaya Pakistan, 12-Pic Suits, Hijab Caps, Cash on Delivery Abaya" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://alnimra-boutique.github.io/al-nimra-abaya/" />
+  <meta property="og:title" content="AL NIMRA — Abaya &amp; Boutique" />
+  <meta property="og:description" content="Luxury Saudi imported abayas (52&quot;–58&quot;), 12-picture suits, and hijab caps with Cash on Delivery and Bank Transfer." />
+  <meta property="og:url" content="https://alnimra-boutique.github.io/al-nimra-abaya/" />
+  <meta property="og:type" content="website" />
+  <!-- اگر Google Search Console سے <meta name="google-site-verification" content="..." /> ملے تو یہاں لگائیں -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "AL NIMRA — Abaya & Boutique",
+    "url": "https://alnimra-boutique.github.io/al-nimra-abaya/",
+    "telephone": "+923397877084",
+    "priceRange": "PKR",
+    "currenciesAccepted": "PKR",
+    "paymentAccepted": "Cash on Delivery, Bank Transfer"
+  }
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -467,7 +488,7 @@
 
       <div class="header-search-actions">
         <input id="mainSearch" class="search-box" type="text" placeholder="Search abayas, suits, caps..." oninput="renderAll()" />
-        <button class="btn btn-light" onclick="openOwner()">Owner (7860)</button>
+        <button id="secretOwnerBtn" class="btn btn-light" style="display:none;" onclick="openOwner()">Owner (7860)</button>
         <button class="btn btn-gold" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
       </div>
     </div>
@@ -480,8 +501,8 @@
           <a href="#sec-caps">Hijab Caps</a>
           <a href="#sec-why">COD &amp; Bank</a>
         </div>
-        <a id="topWaLink" href="https://wa.me/923000000000" target="_blank" class="wa-pill-top">
-          Order on WhatsApp: <span id="topWaText">+92 300 0000000</span>
+        <a id="topWaLink" href="https://wa.me/923397877084" target="_blank" class="wa-pill-top">
+          Order on WhatsApp: <span id="topWaText">+923397877084</span>
         </a>
       </div>
     </div>
@@ -556,7 +577,7 @@
   <footer>
     <div class="footer-in">
       <div><strong>AL NIMRA</strong> &mdash; Abayas, Suits &amp; Hijab Caps</div>
-      <div>WhatsApp: <span id="footWaText">+92 300 0000000</span></div>
+      <div>WhatsApp: <span id="footWaText">+923397877084</span></div>
     </div>
   </footer>
 
@@ -602,7 +623,7 @@
       <div id="ownerBody" style="display:none;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
           <label style="font-size:13px;">WhatsApp:</label>
-          <input id="waField" value="923000000000" style="max-width:210px;padding:6px 9px;border:1px solid #cfc6b6;border-radius:4px;" />
+          <input id="waField" value="923397877084" style="max-width:210px;padding:6px 9px;border:1px solid #cfc6b6;border-radius:4px;" />
           <button class="btn btn-dark" onclick="saveWaField()">Save WA</button>
           <button class="btn btn-light" onclick="resetStoreData()">Reset</button>
         </div>
@@ -615,10 +636,11 @@
 
   <script>
     var STORE_KEY = "alnimra_boutique_ref_v1";
+    var OWNER_FLAG_KEY = "alnimra_owner_unlocked_v1";
     var DEFAULT_SIZES = ['52"', '54"', '56"', '58"'];
     var DEFAULT_COLOURS = ["Jet Black", "Charcoal", "Silver Ash", "Caramel", "Olive"];
     var activeFilter = "All";
-    var waNumber = "923000000000";
+    var waNumber = "923397877084";
     var cart = [];
     var fileTargetId = null;
 
@@ -665,7 +687,10 @@
     function loadSaved() {
       try {
         var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-        if (!raw) return;
+        if (!raw) {
+          syncWaLabels();
+          return;
+        }
         if (Array.isArray(raw.abayas)) {
           abayas.forEach(function (item) {
             var m = raw.abayas.find(function (x) { return x.id === item.id; });
@@ -914,10 +939,19 @@
     }
 
     /* Owner Panel (PIN: 7860) */
-    function openOwner() { document.getElementById("ownerModal").classList.add("open"); }
+    function showOwnerButton() {
+      var btn = document.getElementById("secretOwnerBtn");
+      if (btn) btn.style.display = "inline-flex";
+    }
+    function openOwner() {
+      showOwnerButton();
+      document.getElementById("ownerModal").classList.add("open");
+    }
     function closeOwner() { document.getElementById("ownerModal").classList.remove("open"); }
     function unlockOwnerPanel() {
       if (document.getElementById("pinField").value.trim() === "7860") {
+        try { localStorage.setItem(OWNER_FLAG_KEY, "1"); } catch (e) {}
+        showOwnerButton();
         document.getElementById("ownerLock").style.display = "none";
         document.getElementById("ownerBody").style.display = "block";
         paintOwnerRows();
@@ -1023,8 +1057,40 @@
       location.reload();
     }
 
+    function applyOwnerAccessFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      var savedFlag = false;
+      try { savedFlag = localStorage.getItem(OWNER_FLAG_KEY) === "1"; } catch (e) {}
+      if (params.get("owner") === "1" || savedFlag) {
+        showOwnerButton();
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") {
+        e.preventDefault();
+        openOwner();
+      }
+    });
+
+    var logoTapCount = 0;
+    var logoTapTimer = null;
+    var logoEl = document.querySelector(".logo-wrap");
+    if (logoEl) {
+      logoEl.addEventListener("click", function () {
+        logoTapCount += 1;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1200);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          openOwner();
+        }
+      });
+    }
+
     loadSaved();
     renderAll();
+    applyOwnerAccessFromUrl();
   </script>
 </body>
 </html>
