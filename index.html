@@ -16,6 +16,15 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AL NIMRA — Abaya & Boutique",
+    "alternateName": "AL NIMRA",
+    "url": "https://alnimra-boutique.github.io/al-nimra-abaya/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "Store",
     "name": "AL NIMRA — Abaya & Boutique",
     "url": "https://alnimra-boutique.github.io/al-nimra-abaya/",
@@ -602,7 +611,12 @@
         <strong>Bank Transfer:</strong><br />
         Bank Al Habib &middot; Al Nimra Abayat &amp; Boutique<br />
         IBAN: PK14BAHL5602008100045401
+        <div style="margin-top:7px;">
+          <button type="button" class="btn btn-gold" style="padding:5px 10px;font-size:11.5px;" onclick="copyBankIban()">Copy IBAN</button>
+        </div>
       </div>
+      <div id="orderStatusBox" style="display:none;background:#eef9f2;border:1px solid #8bd3a8;color:#145a32;border-radius:4px;padding:9px;font-size:12px;"></div>
+      <button type="button" class="btn btn-dark" onclick="placeWebsiteOrder()">Place Order</button>
       <button class="btn btn-green" onclick="sendCartWA()">Quick Order on WhatsApp</button>
     </div>
   </aside>
@@ -927,6 +941,34 @@
       document.getElementById("bankBox").style.display =
         document.getElementById("oPay").value === "Bank Transfer" ? "block" : "none";
     }
+    function copyBankIban() {
+      var iban = "PK14BAHL5602008100045401";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(iban).catch(function () {});
+      }
+      alert("IBAN Copied: " + iban);
+    }
+    function placeWebsiteOrder() {
+      var n = document.getElementById("oName").value.trim() || "Customer";
+      var p = document.getElementById("oPhone").value.trim() || "";
+      var a = document.getElementById("oAddr").value.trim() || "";
+      var pay = document.getElementById("oPay").value;
+      var statusEl = document.getElementById("orderStatusBox");
+      if (!cart.length) {
+        statusEl.style.display = "block";
+        statusEl.innerHTML = "Please add at least one item to the cart first.";
+        return;
+      }
+      var sum = cart.reduce(function (acc, item) { return acc + Number(item.price || 0); }, 0);
+      var extra = pay === "Bank Transfer"
+        ? "<br />Bank Al Habib &middot; Al Nimra Abayat &amp; Boutique<br />IBAN: PK14BAHL5602008100045401"
+        : "";
+      statusEl.style.display = "block";
+      statusEl.innerHTML =
+        "<strong>Order Placed on Website!</strong><br />" +
+        "Customer: " + n + (p ? " (" + p + ")" : "") + (a ? "<br />Address: " + a : "") +
+        "<br />Payment: " + pay + " &middot; Total: Rs. " + sum.toLocaleString() + " PKR" + extra;
+    }
 
     function sendCartWA() {
       var n = document.getElementById("oName").value || "Customer";
@@ -938,7 +980,7 @@
       window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(msg), "_blank");
     }
 
-    /* Owner Panel (PIN: 7860) */
+    /* Owner Panel (PIN: 7860 — Only via Ctrl/Cmd + Shift + O) */
     function showOwnerButton() {
       var btn = document.getElementById("secretOwnerBtn");
       if (btn) btn.style.display = "inline-flex";
@@ -1057,15 +1099,6 @@
       location.reload();
     }
 
-    function applyOwnerAccessFromUrl() {
-      var params = new URLSearchParams(window.location.search);
-      var savedFlag = false;
-      try { savedFlag = localStorage.getItem(OWNER_FLAG_KEY) === "1"; } catch (e) {}
-      if (params.get("owner") === "1" || savedFlag) {
-        showOwnerButton();
-      }
-    }
-
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") {
         e.preventDefault();
@@ -1073,24 +1106,8 @@
       }
     });
 
-    var logoTapCount = 0;
-    var logoTapTimer = null;
-    var logoEl = document.querySelector(".logo-wrap");
-    if (logoEl) {
-      logoEl.addEventListener("click", function () {
-        logoTapCount += 1;
-        clearTimeout(logoTapTimer);
-        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1200);
-        if (logoTapCount >= 5) {
-          logoTapCount = 0;
-          openOwner();
-        }
-      });
-    }
-
     loadSaved();
     renderAll();
-    applyOwnerAccessFromUrl();
   </script>
 </body>
-</html>s
+</html>
