@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>AL NIMRA — Abaya &amp; Boutique</title>
   <meta name="description" content="AL NIMRA Abaya &amp; Boutique — Luxury Saudi imported abayas in sizes 52&quot; to 58&quot;, 12-picture suits, soft hijab caps, Cash on Delivery and Bank Transfer. Order on WhatsApp: +923397877084." />
   <meta name="keywords" content="AL NIMRA, Al Nimra Abaya, Al Nimra Boutique, Saudi Abaya, Abaya Pakistan, 12-Pic Suits, Hijab Caps, Cash on Delivery Abaya" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://alnimra-boutique.github.io/al-nimra-abaya/" />
+  <link id="canonicalLink" rel="canonical" href="https://alnimra-boutique.github.io/al-nimra-abaya/" />
   <meta property="og:title" content="AL NIMRA — Abaya &amp; Boutique" />
   <meta property="og:description" content="Luxury Saudi imported abayas (52&quot;–58&quot;), 12-picture suits, and hijab caps with Cash on Delivery and Bank Transfer." />
-  <meta property="og:url" content="https://alnimra-boutique.github.io/al-nimra-abaya/" />
+  <meta id="ogUrlMeta" property="og:url" content="https://alnimra-boutique.github.io/al-nimra-abaya/" />
   <meta property="og:type" content="website" />
   <meta name="google-site-verification" content="nHXfI-JzLs-Ubmn30_REsWWIn9mX7cqjy6BsESSbEkI" />
-  <script type="application/ld+json">
+  <script id="schemaWebsite" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -22,7 +25,7 @@
     "url": "https://alnimra-boutique.github.io/al-nimra-abaya/"
   }
   </script>
-  <script type="application/ld+json">
+  <script id="schemaStore" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Store",
@@ -150,12 +153,16 @@
       text-decoration: none;
       font-weight: 600;
     }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     .btn-gold { background: #c5963e; color: #ffffff; }
-    .btn-gold:hover { background: #aa7d2b; }
+    .btn-gold:hover:not(:disabled) { background: #aa7d2b; }
     .btn-green { background: #239b56; color: #ffffff; }
-    .btn-green:hover { background: #1b7d44; }
+    .btn-green:hover:not(:disabled) { background: #1b7d44; }
     .btn-light { background: #ffffff; color: #181c24; border: 1px solid #d8d1c5; }
-    .btn-light:hover { background: #f0ece3; }
+    .btn-light:hover:not(:disabled) { background: #f0ece3; }
     .btn-dark { background: #181c24; color: #ffffff; }
 
     /* Hero Banner */
@@ -326,6 +333,27 @@
       padding: 14px;
       gap: 6px;
     }
+    .stock-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      z-index: 2;
+    }
+    .stock-badge.in {
+      background: #e9f8ef;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .stock-badge.out {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
     .suit-bar {
       display: flex;
       justify-content: space-between;
@@ -348,7 +376,23 @@
       color: #181c24;
     }
     .p-stars { color: #d49b27; font-size: 13px; letter-spacing: 1px; }
+    .p-price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
     .p-price { font-size: 14.5px; font-weight: 700; color: #181c24; }
+    .p-old-price { font-size: 12.5px; color: #8a92a2; text-decoration: line-through; }
+    .p-disc-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
     .p-selects {
       display: flex;
       gap: 6px;
@@ -413,13 +457,13 @@
       gap: 12px;
     }
 
-    /* Cart Drawer */
+    /* Cart & Track Drawers */
     .cart-panel {
       display: none;
       position: fixed;
       top: 0;
       right: 0;
-      width: 370px;
+      width: 390px;
       max-width: 100vw;
       height: 100vh;
       background: #ffffff;
@@ -445,32 +489,59 @@
       inset: 0;
       background: rgba(15, 20, 30, 0.65);
       z-index: 70;
-      padding: 16px;
+      padding: 12px;
       overflow-y: auto;
     }
     .owner-modal.open { display: block; }
     .owner-box {
-      max-width: 1240px;
-      margin: 20px auto;
+      max-width: 1400px;
+      margin: 14px auto;
       background: #ffffff;
       border-radius: 8px;
-      padding: 20px;
+      padding: 18px;
+    }
+    .owner-table-scroll {
+      overflow-x: auto;
     }
     .owner-row {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr 1fr 1.1fr 1.3fr auto auto;
+      grid-template-columns: minmax(145px, 1.15fr) minmax(80px, 0.65fr) minmax(80px, 0.65fr) minmax(95px, 0.85fr) minmax(110px, 0.95fr) minmax(130px, 1.15fr) minmax(105px, 0.8fr) auto auto;
       gap: 6px;
       align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid #ece7dd;
-      font-size: 12.5px;
+      font-size: 12px;
+      min-width: 960px;
     }
-    .owner-row input {
+    .owner-row input, .owner-row select {
       width: 100%;
-      padding: 6px 8px;
+      padding: 6px 7px;
       border: 1px solid #cfc6b6;
       border-radius: 4px;
+      font-size: 12px;
+      background: #ffffff;
+    }
+    .order-manage-card {
+      border: 1px solid #e4ddd0;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #faf9f6;
       font-size: 12.5px;
+    }
+    .order-stage-checks {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .order-stage-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-weight: 600;
     }
 
     @media (max-width: 1024px) {
@@ -481,7 +552,7 @@
     }
     @media (max-width: 640px) {
       .grid-4, .grid-3, .why-grid { grid-template-columns: 1fr; }
-      .owner-row { grid-template-columns: 1fr; }
+      .owner-row { grid-template-columns: 1fr; min-width: 0; }
       .hero-title { font-size: 27px; }
     }
   </style>
@@ -497,6 +568,7 @@
 
       <div class="header-search-actions">
         <input id="mainSearch" class="search-box" type="text" placeholder="Search abayas, suits, caps..." oninput="renderAll()" />
+        <button class="btn btn-light" onclick="openTrack()">Track Order</button>
         <button id="secretOwnerBtn" class="btn btn-light" style="display:none;" onclick="openOwner()">Owner (7860)</button>
         <button class="btn btn-gold" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
       </div>
@@ -590,6 +662,22 @@
     </div>
   </footer>
 
+  <!-- Customer Order Status Drawer -->
+  <aside class="cart-panel" id="trackPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3>Check Order Status</h3>
+      <button class="btn btn-light" onclick="closeTrack()">Close</button>
+    </div>
+    <p style="font-size:12px;color:#5f6878;margin-bottom:10px;">
+      Enter your Order ID (e.g. ORD-1001) or Phone / WhatsApp number to check payment and packing status.
+    </p>
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      <input id="trackQuery" placeholder="Order ID or Phone Number" />
+      <button type="button" class="btn btn-dark" onclick="searchCustomerOrder()">Check</button>
+    </div>
+    <div id="trackResultBox"></div>
+  </aside>
+
   <!-- Cart Panel -->
   <aside class="cart-panel" id="cartPanel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -635,41 +723,59 @@
       </div>
 
       <div id="ownerBody" style="display:none;">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
-          <label style="font-size:13px;">WhatsApp:</label>
-          <input id="waField" value="923397877084" style="max-width:210px;padding:6px 9px;border:1px solid #cfc6b6;border-radius:4px;" />
-          <button class="btn btn-dark" onclick="saveWaField()">Save WA</button>
-          <button class="btn btn-light" onclick="resetStoreData()">Reset</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #ece7dd;">
+          <button type="button" id="tabProductsBtn" class="btn btn-dark" onclick="switchOwnerTab('products')">Products &amp; Discount</button>
+          <button type="button" id="tabOrdersBtn" class="btn btn-light" onclick="switchOwnerTab('orders')">Orders (<span id="ownerOrdersCount">0</span>)</button>
+          <span style="margin-left:auto;display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:13px;">WhatsApp:</label>
+            <input id="waField" value="923397877084" style="max-width:170px;padding:6px 9px;border:1px solid #cfc6b6;border-radius:4px;" />
+            <button type="button" class="btn btn-dark" onclick="saveWaField()">Save WA</button>
+            <button type="button" class="btn btn-light" onclick="resetStoreData()">Reset</button>
+          </span>
         </div>
 
-        <input type="file" id="ownerImgFile" accept="image/*" multiple style="display:none;" onchange="handleOwnerFiles(event)" />
-        <div id="ownerRowsBox"></div>
+        <div id="ownerProductsSection">
+          <input type="file" id="ownerImgFile" accept="image/*" multiple style="display:none;" onchange="handleOwnerFiles(event)" />
+          <div class="owner-table-scroll">
+            <div id="ownerRowsBox"></div>
+          </div>
+        </div>
+
+        <div id="ownerOrdersSection" style="display:none;">
+          <div id="ownerOrdersList"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    var STORE_KEY = "alnimra_boutique_ref_v1";
+    /* Set your active website URL here (replace with custom domain whenever purchased) */
+    var SITE_URL = "https://alnimra-boutique.github.io/al-nimra-abaya/";
+
+    var STORE_KEY = "alnimra_boutique_ref_v5";
     var OWNER_FLAG_KEY = "alnimra_owner_unlocked_v1";
     var DEFAULT_SIZES = ['52"', '54"', '56"', '58"'];
     var DEFAULT_COLOURS = ["Jet Black", "Charcoal", "Silver Ash", "Caramel", "Olive"];
     var activeFilter = "All";
     var waNumber = "923397877084";
     var cart = [];
+    var orders = [];
     var fileTargetId = null;
 
     var abayas = [
-      { id: "a1", cat: "Saudi Imports", name: "Royal Saudi Silk Abaya", price: 12500, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
-      { id: "a2", cat: "Wedding Edition", name: "Premium Velvet Trim Saudi Abaya", price: 14800, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
-      { id: "a3", cat: "Daily Wear", name: "Luxury Medinah Crepe Abaya", price: 11200, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
-      { id: "a4", cat: "Wedding Edition", name: "Al-Nimra Bridal Saudi Abaya", price: 18500, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true }
+      { id: "a1", cat: "Saudi Imports", name: "Royal Saudi Silk Abaya", oldPrice: 15000, price: 12500, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
+      { id: "a2", cat: "Wedding Edition", name: "Premium Velvet Trim Saudi Abaya", oldPrice: 17500, price: 14800, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
+      { id: "a3", cat: "Daily Wear", name: "Luxury Medinah Crepe Abaya", oldPrice: 13000, price: 11200, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
+      { id: "a4", cat: "Wedding Edition", name: "Al-Nimra Bridal Saudi Abaya", oldPrice: 22000, price: 18500, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true }
     ];
     for (var i = 5; i <= 20; i++) {
+      var curP = 7000 + i * 2200;
       abayas.push({
         id: "a" + i,
         cat: i % 3 === 0 ? "Daily Wear" : (i % 2 === 0 ? "Wedding Edition" : "Saudi Imports"),
         name: "Al-Nimra Abaya " + i,
-        price: 7000 + i * 2200,
+        oldPrice: curP + 1500,
+        price: curP,
         sizes: DEFAULT_SIZES.slice(),
         colours: DEFAULT_COLOURS.slice(),
         pic: "",
@@ -681,10 +787,12 @@
     for (var s = 1; s <= 12; s++) {
       var list12 = [];
       for (var p = 1; p <= 12; p++) list12.push("");
+      var sPrice = 6500 + s * 1500;
       suits.push({
         id: "s" + s,
         name: "Al-Nimra Suit " + s,
-        price: 6500 + s * 1500,
+        oldPrice: sPrice + 1200,
+        price: sPrice,
         colours: DEFAULT_COLOURS.slice(),
         pics: list12,
         picIdx: 0,
@@ -693,24 +801,86 @@
     }
 
     var caps = [
-      { id: "c1", name: "Soft Jersey Hijab Cap", price: 1800, colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
-      { id: "c2", name: "Modal Tie-Back Hijab Cap", price: 2200, colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
-      { id: "c3", name: "Silk-Touch Hijab Cap", price: 2800, colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true }
+      { id: "c1", name: "Soft Jersey Hijab Cap", oldPrice: 2200, price: 1800, colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
+      { id: "c2", name: "Modal Tie-Back Hijab Cap", oldPrice: 2600, price: 2200, colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
+      { id: "c3", name: "Silk-Touch Hijab Cap", oldPrice: 3400, price: 2800, colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true }
     ];
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function safeRemoveStorage(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    function syncSiteUrlTags() {
+      var cleanUrl = String(SITE_URL || "https://alnimra-boutique.github.io/al-nimra-abaya/").trim();
+      var canon = document.getElementById("canonicalLink");
+      var ogUrl = document.getElementById("ogUrlMeta");
+      if (canon) canon.setAttribute("href", cleanUrl);
+      if (ogUrl) ogUrl.setAttribute("content", cleanUrl);
+
+      var wScript = document.getElementById("schemaWebsite");
+      if (wScript) {
+        wScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "AL NIMRA — Abaya & Boutique",
+          "alternateName": "AL NIMRA",
+          "url": cleanUrl
+        });
+      }
+      var sScript = document.getElementById("schemaStore");
+      if (sScript) {
+        sScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Store",
+          "name": "AL NIMRA — Abaya & Boutique",
+          "url": cleanUrl,
+          "telephone": "+923397877084",
+          "priceRange": "PKR",
+          "currenciesAccepted": "PKR",
+          "paymentAccepted": "Cash on Delivery, Bank Transfer"
+        });
+      }
+    }
+
+    function normalizeOrder(o) {
+      return {
+        id: String(o.id || ("ORD-" + Math.floor(1000 + Math.random() * 9000))),
+        customerName: String(o.customerName || "Customer"),
+        phone: String(o.phone || ""),
+        address: String(o.address || ""),
+        paymentMethod: String(o.paymentMethod || "Cash on Delivery"),
+        items: Array.isArray(o.items) ? o.items : [],
+        total: Number(o.total || 0),
+        paid: Boolean(o.paid),
+        stage: (o.stage === "completed" || o.stage === "packed" || o.stage === "received") ? o.stage : "packed",
+        createdAt: String(o.createdAt || new Date().toLocaleString())
+      };
+    }
 
     function loadSaved() {
       try {
-        var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        var rawStr = safeGetStorage(STORE_KEY);
+        var raw = rawStr ? JSON.parse(rawStr) : null;
         if (!raw) {
           syncWaLabels();
+          syncOrdersCount();
           return;
         }
         if (Array.isArray(raw.abayas)) {
           abayas.forEach(function (item) {
-            var m = raw.abayas.find(function (x) { return x.id === item.id; });
+            var m = raw.abayas.find(function (x) { return x && x.id === item.id; });
             if (m) {
-              if (m.name) item.name = m.name;
-              if (m.price) item.price = Number(m.price);
+              if (m.name) item.name = String(m.name);
+              if (Number(m.price) > 0) item.price = Number(m.price);
+              if (typeof m.oldPrice !== "undefined") item.oldPrice = Number(m.oldPrice) || 0;
               if (Array.isArray(m.sizes) && m.sizes.length) item.sizes = m.sizes;
               if (Array.isArray(m.colours) && m.colours.length) item.colours = m.colours;
               if (typeof m.pic === "string") item.pic = m.pic;
@@ -720,60 +890,99 @@
         }
         if (Array.isArray(raw.suits)) {
           suits.forEach(function (suit) {
-            var m = raw.suits.find(function (x) { return x.id === suit.id; });
+            var m = raw.suits.find(function (x) { return x && x.id === suit.id; });
             if (m) {
-              if (m.name) suit.name = m.name;
-              if (m.price) suit.price = Number(m.price);
+              if (m.name) suit.name = String(m.name);
+              if (Number(m.price) > 0) suit.price = Number(m.price);
+              if (typeof m.oldPrice !== "undefined") suit.oldPrice = Number(m.oldPrice) || 0;
               if (Array.isArray(m.colours) && m.colours.length) suit.colours = m.colours;
-              if (Array.isArray(m.pics) && m.pics.length) suit.pics = m.pics;
+              if (Array.isArray(m.pics) && m.pics.length) {
+                var cleanPics = m.pics.slice(0, 12);
+                while (cleanPics.length < 12) cleanPics.push("");
+                suit.pics = cleanPics;
+              }
               if (typeof m.inStock === "boolean") suit.inStock = m.inStock;
             }
           });
         }
         if (Array.isArray(raw.caps)) {
           caps.forEach(function (cap) {
-            var m = raw.caps.find(function (x) { return x.id === cap.id; });
+            var m = raw.caps.find(function (x) { return x && x.id === cap.id; });
             if (m) {
-              if (m.name) cap.name = m.name;
-              if (m.price) cap.price = Number(m.price);
+              if (m.name) cap.name = String(m.name);
+              if (Number(m.price) > 0) cap.price = Number(m.price);
+              if (typeof m.oldPrice !== "undefined") cap.oldPrice = Number(m.oldPrice) || 0;
               if (Array.isArray(m.colours) && m.colours.length) cap.colours = m.colours;
               if (typeof m.pic === "string") cap.pic = m.pic;
               if (typeof m.inStock === "boolean") cap.inStock = m.inStock;
             }
           });
         }
-        if (raw.waNumber) waNumber = raw.waNumber;
+        if (Array.isArray(raw.orders)) {
+          orders = raw.orders.map(normalizeOrder);
+        }
+        if (raw.waNumber) waNumber = String(raw.waNumber);
       } catch (e) {}
       syncWaLabels();
+      syncOrdersCount();
     }
 
     function persistSaved() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify({
-          abayas: abayas,
-          suits: suits,
-          caps: caps,
-          waNumber: waNumber
-        }));
-      } catch (e) {}
+      safeSetStorage(STORE_KEY, JSON.stringify({
+        abayas: abayas,
+        suits: suits,
+        caps: caps,
+        orders: orders,
+        waNumber: waNumber,
+        updatedAt: Date.now()
+      }));
+      syncOrdersCount();
+    }
+
+    function syncOrdersCount() {
+      var el = document.getElementById("ownerOrdersCount");
+      if (el) el.textContent = orders.length;
     }
 
     function syncWaLabels() {
-      document.getElementById("topWaText").textContent = "+" + waNumber;
-      document.getElementById("footWaText").textContent = "+" + waNumber;
-      document.getElementById("topWaLink").href = "https://wa.me/" + waNumber;
-      document.getElementById("waField").value = waNumber;
+      var topText = document.getElementById("topWaText");
+      var footText = document.getElementById("footWaText");
+      var topLink = document.getElementById("topWaLink");
+      var waInp = document.getElementById("waField");
+      if (topText) topText.textContent = "+" + waNumber;
+      if (footText) footText.textContent = "+" + waNumber;
+      if (topLink) topLink.href = "https://wa.me/" + waNumber;
+      if (waInp) waInp.value = waNumber;
     }
 
     function selectOpts(arr) {
       return arr.map(function (x) { return '<option value="' + x + '">' + x + "</option>"; }).join("");
     }
 
-    function renderMedia(src, fallbackTitle, fallbackSub) {
+    function renderPriceHtml(oldPrice, price) {
+      var cur = Number(price || 0);
+      var old = Number(oldPrice || 0);
+      var html = '<div class="p-price-wrap"><span class="p-price">Rs. ' + cur.toLocaleString() + ' PKR</span>';
+      if (old > cur && cur > 0) {
+        var pct = Math.round(((old - cur) / old) * 100);
+        html += '<span class="p-old-price">Rs. ' + old.toLocaleString() + '</span>';
+        if (pct > 0) {
+          html += '<span class="p-disc-tag">' + pct + '% OFF</span>';
+        }
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderMedia(src, fallbackTitle, fallbackSub, isInStock) {
+      var badgeHtml = isInStock !== false
+        ? '<span class="stock-badge in">In Stock</span>'
+        : '<span class="stock-badge out">Out of Stock</span>';
       if (src && (src.indexOf("data:image/") === 0 || src.indexOf("http") === 0 || src.indexOf("/") !== -1)) {
-        return '<img src="' + src + '" alt="' + fallbackTitle + '" />';
+        return badgeHtml + '<img src="' + src + '" alt="' + fallbackTitle + '" />';
       }
       return (
+        badgeHtml +
         '<div class="p-placeholder">' +
           '<div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#d7b46a;">AL NIMRA</div>' +
           '<div style="font-size:15px;font-weight:bold;">' + (src || fallbackTitle) + '</div>' +
@@ -790,85 +999,109 @@
     }
 
     function renderAll() {
-      var q = (document.getElementById("mainSearch").value || "").toLowerCase().trim();
+      var searchEl = document.getElementById("mainSearch");
+      var q = searchEl ? (searchEl.value || "").toLowerCase().trim() : "";
 
       var filteredAbayas = abayas.filter(function (item) {
         var okCat = activeFilter === "All" || item.cat === activeFilter;
         var okQ = !q || item.name.toLowerCase().indexOf(q) !== -1 || item.cat.toLowerCase().indexOf(q) !== -1;
         return okCat && okQ;
       });
-      document.getElementById("abayaStatus").textContent = "Showing " + filteredAbayas.length + " of " + abayas.length + " abayas · Sizes 52\"–58\"";
 
-      document.getElementById("abayasGrid").innerHTML = filteredAbayas.map(function (item) {
-        var szList = (item.sizes && item.sizes.length) ? item.sizes : DEFAULT_SIZES;
-        var colList = (item.colours && item.colours.length) ? item.colours : DEFAULT_COLOURS;
-        return (
-          '<article class="p-card">' +
-            '<div class="p-img">' + renderMedia(item.pic, item.name, szList.join(" · ")) + '</div>' +
-            '<div class="p-body">' +
-              '<div class="p-title">' + item.name + '</div>' +
-              '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
-              '<div class="p-price">Rs. ' + Number(item.price).toLocaleString() + ' PKR</div>' +
-              '<div class="p-selects">' +
-                '<select id="asz_' + item.id + '" title="Size">' + selectOpts(szList) + '</select>' +
-                '<select id="acol_' + item.id + '" title="Colour">' + selectOpts(colList) + '</select>' +
-              '</div>' +
-            '</div>' +
-            '<div class="p-foot">' +
-              '<button class="btn btn-green" onclick="quickWaItem(\'' + item.name + '\', ' + item.price + ', \'asz_' + item.id + '\', \'acol_' + item.id + '\')">Quick Order on WhatsApp</button>' +
-              '<button class="btn btn-light" onclick="addCartItem(\'' + item.name + '\', ' + item.price + ', \'asz_' + item.id + '\', \'acol_' + item.id + '\')">+ Cart</button>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join("");
+      var statusEl = document.getElementById("abayaStatus");
+      if (statusEl) {
+        statusEl.textContent = "Showing " + filteredAbayas.length + " of " + abayas.length + " abayas · Sizes 52\"–58\"";
+      }
 
-      document.getElementById("suitsGrid").innerHTML = suits.map(function (suit) {
-        var idx = (suit.picIdx || 0) % 12;
-        var colList = (suit.colours && suit.colours.length) ? suit.colours : DEFAULT_COLOURS;
-        return (
-          '<article class="p-card">' +
-            '<div class="p-img">' + renderMedia(suit.pics[idx], suit.name, "Suit Picture " + (idx + 1) + " of 12") + '</div>' +
-            '<div class="suit-bar">' +
-              '<button class="btn btn-light" style="padding:3px 8px;font-size:11px;" onclick="cycleSuit(\'' + suit.id + '\', -1)">Prev</button>' +
-              '<span><strong>Pic ' + (idx + 1) + ' / 12</strong></span>' +
-              '<button class="btn btn-light" style="padding:3px 8px;font-size:11px;" onclick="cycleSuit(\'' + suit.id + '\', 1)">Next</button>' +
-            '</div>' +
-            '<div class="p-body">' +
-              '<div class="p-title">' + suit.name + '</div>' +
-              '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
-              '<div class="p-price">Rs. ' + Number(suit.price).toLocaleString() + ' PKR</div>' +
-              '<div class="p-selects">' +
-                '<select id="scol_' + suit.id + '" title="Colour">' + selectOpts(colList) + '</select>' +
+      var abayasGrid = document.getElementById("abayasGrid");
+      if (abayasGrid) {
+        abayasGrid.innerHTML = filteredAbayas.map(function (item) {
+          var szList = (item.sizes && item.sizes.length) ? item.sizes : DEFAULT_SIZES;
+          var colList = (item.colours && item.colours.length) ? item.colours : DEFAULT_COLOURS;
+          var avail = item.inStock !== false;
+          var disAttr = avail ? "" : " disabled";
+          var waLabel = avail ? "Quick Order on WhatsApp" : "Out of Stock";
+          return (
+            '<article class="p-card">' +
+              '<div class="p-img">' + renderMedia(item.pic, item.name, szList.join(" · "), avail) + '</div>' +
+              '<div class="p-body">' +
+                '<div class="p-title">' + item.name + '</div>' +
+                '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
+                renderPriceHtml(item.oldPrice, item.price) +
+                '<div class="p-selects">' +
+                  '<select id="asz_' + item.id + '" title="Size"' + disAttr + '>' + selectOpts(szList) + '</select>' +
+                  '<select id="acol_' + item.id + '" title="Colour"' + disAttr + '>' + selectOpts(colList) + '</select>' +
+                '</div>' +
               '</div>' +
-            '</div>' +
-            '<div class="p-foot">' +
-              '<button class="btn btn-green" onclick="quickWaSuit(\'' + suit.name + '\', ' + suit.price + ', \'scol_' + suit.id + '\')">Quick Order on WhatsApp</button>' +
-              '<button class="btn btn-light" onclick="addCartSuit(\'' + suit.name + '\', ' + suit.price + ', \'scol_' + suit.id + '\')">+ Cart</button>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join("");
+              '<div class="p-foot">' +
+                '<button class="btn btn-green"' + disAttr + ' onclick="quickWaItem(\'' + item.name.replace(/'/g, "\\'") + '\', ' + item.price + ', \'asz_' + item.id + '\', \'acol_' + item.id + '\')">' + waLabel + '</button>' +
+                '<button class="btn btn-light"' + disAttr + ' onclick="addCartItem(\'' + item.name.replace(/'/g, "\\'") + '\', ' + item.price + ', \'asz_' + item.id + '\', \'acol_' + item.id + '\')">+ Cart</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
 
-      document.getElementById("capsGrid").innerHTML = caps.map(function (cap) {
-        var colList = (cap.colours && cap.colours.length) ? cap.colours : DEFAULT_COLOURS;
-        return (
-          '<article class="p-card">' +
-            '<div class="p-img">' + renderMedia(cap.pic, cap.name, "Hijab Cap") + '</div>' +
-            '<div class="p-body">' +
-              '<div class="p-title">' + cap.name + '</div>' +
-              '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
-              '<div class="p-price">Rs. ' + Number(cap.price).toLocaleString() + ' PKR</div>' +
-              '<div class="p-selects">' +
-                '<select id="ccol_' + cap.id + '" title="Colour">' + selectOpts(colList) + '</select>' +
+      var suitsGrid = document.getElementById("suitsGrid");
+      if (suitsGrid) {
+        suitsGrid.innerHTML = suits.map(function (suit) {
+          var idx = ((suit.picIdx || 0) % 12 + 12) % 12;
+          var colList = (suit.colours && suit.colours.length) ? suit.colours : DEFAULT_COLOURS;
+          var curPic = Array.isArray(suit.pics) && suit.pics[idx] ? suit.pics[idx] : "";
+          var avail = suit.inStock !== false;
+          var disAttr = avail ? "" : " disabled";
+          var waLabel = avail ? "Quick Order on WhatsApp" : "Out of Stock";
+          return (
+            '<article class="p-card">' +
+              '<div class="p-img">' + renderMedia(curPic, suit.name, "Suit Picture " + (idx + 1) + " of 12", avail) + '</div>' +
+              '<div class="suit-bar">' +
+                '<button class="btn btn-light" style="padding:3px 8px;font-size:11px;" onclick="cycleSuit(\'' + suit.id + '\', -1)">Prev</button>' +
+                '<span><strong>Pic ' + (idx + 1) + ' / 12</strong></span>' +
+                '<button class="btn btn-light" style="padding:3px 8px;font-size:11px;" onclick="cycleSuit(\'' + suit.id + '\', 1)">Next</button>' +
               '</div>' +
-            '</div>' +
-            '<div class="p-foot">' +
-              '<button class="btn btn-green" onclick="quickWaCap(\'' + cap.name + '\', ' + cap.price + ', \'ccol_' + cap.id + '\')">Quick Order on WhatsApp</button>' +
-              '<button class="btn btn-light" onclick="addCartCap(\'' + cap.name + '\', ' + cap.price + ', \'ccol_' + cap.id + '\')">+ Cart</button>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join("");
+              '<div class="p-body">' +
+                '<div class="p-title">' + suit.name + '</div>' +
+                '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
+                renderPriceHtml(suit.oldPrice, suit.price) +
+                '<div class="p-selects">' +
+                  '<select id="scol_' + suit.id + '" title="Colour"' + disAttr + '>' + selectOpts(colList) + '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="p-foot">' +
+                '<button class="btn btn-green"' + disAttr + ' onclick="quickWaSuit(\'' + suit.name.replace(/'/g, "\\'") + '\', ' + suit.price + ', \'scol_' + suit.id + '\')">' + waLabel + '</button>' +
+                '<button class="btn btn-light"' + disAttr + ' onclick="addCartSuit(\'' + suit.name.replace(/'/g, "\\'") + '\', ' + suit.price + ', \'scol_' + suit.id + '\')">+ Cart</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      var capsGrid = document.getElementById("capsGrid");
+      if (capsGrid) {
+        capsGrid.innerHTML = caps.map(function (cap) {
+          var colList = (cap.colours && cap.colours.length) ? cap.colours : DEFAULT_COLOURS;
+          var avail = cap.inStock !== false;
+          var disAttr = avail ? "" : " disabled";
+          var waLabel = avail ? "Quick Order on WhatsApp" : "Out of Stock";
+          return (
+            '<article class="p-card">' +
+              '<div class="p-img">' + renderMedia(cap.pic, cap.name, "Hijab Cap", avail) + '</div>' +
+              '<div class="p-body">' +
+                '<div class="p-title">' + cap.name + '</div>' +
+                '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
+                renderPriceHtml(cap.oldPrice, cap.price) +
+                '<div class="p-selects">' +
+                  '<select id="ccol_' + cap.id + '" title="Colour"' + disAttr + '>' + selectOpts(colList) + '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="p-foot">' +
+                '<button class="btn btn-green"' + disAttr + ' onclick="quickWaCap(\'' + cap.name.replace(/'/g, "\\'") + '\', ' + cap.price + ', \'ccol_' + cap.id + '\')">' + waLabel + '</button>' +
+                '<button class="btn btn-light"' + disAttr + ' onclick="addCartCap(\'' + cap.name.replace(/'/g, "\\'") + '\', ' + cap.price + ', \'ccol_' + cap.id + '\')">+ Cart</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
     }
 
     function cycleSuit(id, step) {
@@ -935,8 +1168,58 @@
       paintCart();
     }
 
-    function openCart() { document.getElementById("cartPanel").classList.add("open"); }
+    function openCart() {
+      closeTrack();
+      document.getElementById("cartPanel").classList.add("open");
+    }
     function closeCart() { document.getElementById("cartPanel").classList.remove("open"); }
+
+    function openTrack() {
+      closeCart();
+      document.getElementById("trackPanel").classList.add("open");
+    }
+    function closeTrack() { document.getElementById("trackPanel").classList.remove("open"); }
+
+    function formatStageLabel(stage) {
+      if (stage === "completed") return "Order Completed ✓";
+      if (stage === "received") return "Received ✓";
+      return "Order Packed ✓";
+    }
+
+    function copyOrderIdText(orderId) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(orderId).catch(function () {});
+      }
+      alert("Copied Order ID: " + orderId);
+    }
+
+    function searchCustomerOrder() {
+      var q = (document.getElementById("trackQuery").value || "").toLowerCase().trim();
+      var box = document.getElementById("trackResultBox");
+      if (!q) {
+        box.innerHTML = '<div style="font-size:12px;color:#991b1b;">Please enter an Order ID or Phone number.</div>';
+        return;
+      }
+      var matches = orders.filter(function (o) {
+        return o.id.toLowerCase().indexOf(q) !== -1 || o.phone.toLowerCase().indexOf(q) !== -1;
+      });
+      if (!matches.length) {
+        box.innerHTML = '<div style="font-size:12px;color:#5f6878;">No matching order found on this browser.</div>';
+        return;
+      }
+      box.innerHTML = matches.map(function (o) {
+        var payBadge = o.paid ? "Payment Paid ✓" : "Payment Unpaid ❌";
+        return (
+          '<div class="order-manage-card">' +
+            '<div><strong>Order ID: ' + o.id + '</strong> &middot; Rs. ' + Number(o.total).toLocaleString() + ' PKR</div>' +
+            '<div>Customer: ' + o.customerName + (o.phone ? ' (' + o.phone + ')' : '') + '</div>' +
+            '<div style="margin-top:6px;"><strong>Payment:</strong> ' + payBadge + '</div>' +
+            '<div><strong>Status:</strong> ' + formatStageLabel(o.stage) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
     function onPayChange() {
       document.getElementById("bankBox").style.display =
         document.getElementById("oPay").value === "Bank Transfer" ? "block" : "none";
@@ -960,14 +1243,34 @@
         return;
       }
       var sum = cart.reduce(function (acc, item) { return acc + Number(item.price || 0); }, 0);
+      var newOrd = normalizeOrder({
+        id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
+        customerName: n,
+        phone: p,
+        address: a,
+        paymentMethod: pay,
+        items: cart.slice(),
+        total: sum,
+        paid: false,
+        stage: "packed",
+        createdAt: new Date().toLocaleString()
+      });
+      orders.unshift(newOrd);
+      persistSaved();
+      if (document.getElementById("ownerOrdersSection").style.display === "block") {
+        paintOwnerOrders();
+      }
+
       var extra = pay === "Bank Transfer"
         ? "<br />Bank Al Habib &middot; Al Nimra Abayat &amp; Boutique<br />IBAN: PK14BAHL5602008100045401"
         : "";
       statusEl.style.display = "block";
       statusEl.innerHTML =
         "<strong>Order Placed on Website!</strong><br />" +
+        "Order ID: <strong id='latestOrderIdVal'>" + newOrd.id + "</strong> " +
+        "<button type='button' class='btn btn-light' style='padding:2px 7px;font-size:11px;' onclick='copyOrderIdText(\"" + newOrd.id + "\")'>Copy ID</button><br />" +
         "Customer: " + n + (p ? " (" + p + ")" : "") + (a ? "<br />Address: " + a : "") +
-        "<br />Payment: " + pay + " &middot; Total: Rs. " + sum.toLocaleString() + " PKR" + extra;
+        "<br />Payment: " + pay + " (Unpaid ❌) &middot; Total: Rs. " + sum.toLocaleString() + " PKR" + extra;
     }
 
     function sendCartWA() {
@@ -990,13 +1293,34 @@
       document.getElementById("ownerModal").classList.add("open");
     }
     function closeOwner() { document.getElementById("ownerModal").classList.remove("open"); }
+
+    function switchOwnerTab(tab) {
+      var prodSec = document.getElementById("ownerProductsSection");
+      var ordSec = document.getElementById("ownerOrdersSection");
+      var prodBtn = document.getElementById("tabProductsBtn");
+      var ordBtn = document.getElementById("tabOrdersBtn");
+      if (tab === "orders") {
+        prodSec.style.display = "none";
+        ordSec.style.display = "block";
+        prodBtn.className = "btn btn-light";
+        ordBtn.className = "btn btn-dark";
+        paintOwnerOrders();
+      } else {
+        prodSec.style.display = "block";
+        ordSec.style.display = "none";
+        prodBtn.className = "btn btn-dark";
+        ordBtn.className = "btn btn-light";
+        paintOwnerRows();
+      }
+    }
+
     function unlockOwnerPanel() {
       if (document.getElementById("pinField").value.trim() === "7860") {
-        try { localStorage.setItem(OWNER_FLAG_KEY, "1"); } catch (e) {}
+        safeSetStorage(OWNER_FLAG_KEY, "1");
         showOwnerButton();
         document.getElementById("ownerLock").style.display = "none";
         document.getElementById("ownerBody").style.display = "block";
-        paintOwnerRows();
+        switchOwnerTab("products");
       } else {
         alert("PIN is 7860");
       }
@@ -1007,6 +1331,7 @@
         waNumber = digits;
         syncWaLabels();
         persistSaved();
+        renderAll();
         alert("WhatsApp Saved");
       }
     }
@@ -1039,18 +1364,26 @@
       document.getElementById("ownerRowsBox").innerHTML = all.map(function (item) {
         var isAbaya = Array.isArray(item.sizes);
         var isSuit = Array.isArray(item.pics);
+        var avail = item.inStock !== false;
         var sizeInput = isAbaya
           ? '<input id="osz_' + item.id + '" value="' + item.sizes.join(", ") + '" placeholder=\'52", 54", 56", 58"\' title="Sizes" />'
           : '<input value="' + (isSuit ? "12 Suit Pics" : "Free Size") + '" readonly title="Size" />';
         var colInput = '<input id="ocol_' + item.id + '" value="' + (item.colours || DEFAULT_COLOURS).join(", ") + '" placeholder="Colours (comma separated)" title="Colour" />';
         var picInput = '<input id="opic_' + item.id + '" value="' + (isSuit ? item.pics.join(", ") : (item.pic || "")) + '" placeholder="Picture URL or File" title="Picture" />';
+        var stockSelect =
+          '<select id="ostk_' + item.id + '" title="Stock Status">' +
+            '<option value="in"' + (avail ? ' selected' : '') + '>In Stock</option>' +
+            '<option value="out"' + (!avail ? ' selected' : '') + '>Out of Stock</option>' +
+          '</select>';
         return (
           '<div class="owner-row">' +
             '<input id="otit_' + item.id + '" value="' + item.name + '" placeholder="Title" title="Title" />' +
-            '<input id="oprc_' + item.id + '" type="number" value="' + item.price + '" placeholder="Price" title="Price" />' +
+            '<input id="oold_' + item.id + '" type="number" value="' + (Number(item.oldPrice || 0) || "") + '" placeholder="Old Price" title="Old Price (e.g. 5000)" />' +
+            '<input id="oprc_' + item.id + '" type="number" value="' + item.price + '" placeholder="Sale Price" title="Sale Price (e.g. 4000)" />' +
             sizeInput +
             colInput +
             picInput +
+            stockSelect +
             '<button type="button" class="btn btn-light" onclick="pickFileFor(\'' + item.id + '\')">Picture</button>' +
             '<button type="button" class="btn btn-gold" onclick="saveOwnerRow(\'' + item.id + '\')">Save</button>' +
           '</div>'
@@ -1064,15 +1397,21 @@
       if (!item) return;
 
       var titleVal = document.getElementById("otit_" + id).value.trim();
+      var oldPriceVal = Number(document.getElementById("oold_" + id).value);
       var priceVal = Number(document.getElementById("oprc_" + id).value);
       var colVal = document.getElementById("ocol_" + id).value.trim();
       var picVal = document.getElementById("opic_" + id).value.trim();
+      var stkEl = document.getElementById("ostk_" + id);
 
       if (titleVal) item.name = titleVal;
+      item.oldPrice = oldPriceVal > 0 ? oldPriceVal : 0;
       if (priceVal > 0) item.price = priceVal;
       if (colVal) {
         var parsedCols = colVal.split(",").map(function (c) { return c.trim(); }).filter(Boolean);
         if (parsedCols.length) item.colours = parsedCols;
+      }
+      if (stkEl) {
+        item.inStock = stkEl.value !== "out";
       }
       if (Array.isArray(item.sizes)) {
         var szEl = document.getElementById("osz_" + id);
@@ -1094,20 +1433,89 @@
       renderAll();
       alert("Saved: " + item.name);
     }
+
+    function paintOwnerOrders() {
+      syncOrdersCount();
+      var listEl = document.getElementById("ownerOrdersList");
+      if (!listEl) return;
+      if (!orders.length) {
+        listEl.innerHTML = '<div style="font-size:13px;color:#5f6878;">No website orders yet. When a customer clicks Place Order, it appears here.</div>';
+        return;
+      }
+      listEl.innerHTML = orders.map(function (o, idx) {
+        var itemsText = (o.items || []).map(function (it) {
+          return it.name + " (" + it.info + ") - Rs. " + Number(it.price || 0).toLocaleString();
+        }).join(", ");
+        return (
+          '<div class="order-manage-card">' +
+            '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+              '<div><strong>' + o.id + '</strong> &middot; ' + o.customerName + (o.phone ? ' (' + o.phone + ')' : '') + ' &middot; <strong>Rs. ' + Number(o.total).toLocaleString() + ' PKR</strong></div>' +
+              '<div style="color:#5f6878;font-size:11.5px;">' + o.createdAt + '</div>' +
+            '</div>' +
+            (o.address ? '<div style="margin-top:3px;">Address: ' + o.address + ' &middot; Method: ' + o.paymentMethod + '</div>' : '<div style="margin-top:3px;">Method: ' + o.paymentMethod + '</div>') +
+            (itemsText ? '<div style="margin-top:3px;color:#374151;">Items: ' + itemsText + '</div>' : '') +
+            '<div class="order-stage-checks">' +
+              '<label><input type="checkbox"' + (o.paid ? ' checked' : '') + ' onchange="toggleOrderPaid(' + idx + ', this.checked)" /> Payment: ' + (o.paid ? 'Paid ✓' : 'Unpaid ❌') + '</label>' +
+              '<span>|</span>' +
+              '<label><input type="checkbox"' + (o.stage === 'completed' ? ' checked' : '') + ' onchange="setOrderStage(' + idx + ', \'completed\')" /> Order Completed ✓</label>' +
+              '<label><input type="checkbox"' + (o.stage === 'packed' ? ' checked' : '') + ' onchange="setOrderStage(' + idx + ', \'packed\')" /> Order Packed ✓</label>' +
+              '<label><input type="checkbox"' + (o.stage === 'received' ? ' checked' : '') + ' onchange="setOrderStage(' + idx + ', \'received\')" /> Received ✓</label>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function toggleOrderPaid(idx, isPaid) {
+      if (!orders[idx]) return;
+      orders[idx].paid = Boolean(isPaid);
+      persistSaved();
+      paintOwnerOrders();
+    }
+
+    function setOrderStage(idx, stageName) {
+      if (!orders[idx]) return;
+      orders[idx].stage = stageName;
+      persistSaved();
+      paintOwnerOrders();
+    }
+
     function resetStoreData() {
-      localStorage.removeItem(STORE_KEY);
+      safeRemoveStorage(STORE_KEY);
       location.reload();
     }
 
-    document.addEventListener("keydown", function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") {
-        e.preventDefault();
-        openOwner();
+    window.addEventListener("storage", function (e) {
+      if (e.key === STORE_KEY) {
+        loadSaved();
+        renderAll();
+        if (document.getElementById("ownerOrdersSection").style.display === "block") {
+          paintOwnerOrders();
+        }
       }
     });
 
-    loadSaved();
-    renderAll();
+    function handleOwnerShortcut(e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || "").toLowerCase() === "o") {
+        e.preventDefault();
+        openOwner();
+      }
+    }
+
+    document.addEventListener("keydown", handleOwnerShortcut, true);
+    window.addEventListener("keydown", handleOwnerShortcut, true);
+
+    function bootStore() {
+      syncSiteUrlTags();
+      loadSaved();
+      renderAll();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootStore);
+    } else {
+      bootStore();
+    }
   </script>
 </body>
 </html>
