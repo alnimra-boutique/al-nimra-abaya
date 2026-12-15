@@ -164,6 +164,10 @@
     .btn-light { background: #ffffff; color: #181c24; border: 1px solid #d8d1c5; }
     .btn-light:hover:not(:disabled) { background: #f0ece3; }
     .btn-dark { background: #181c24; color: #ffffff; }
+    .btn-warn { background: #d97706; color: #ffffff; }
+    .btn-warn:hover:not(:disabled) { background: #b45309; }
+    .btn-danger { background: #dc2626; color: #ffffff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
 
     /* Hero Banner */
     .hero-wrap {
@@ -314,6 +318,7 @@
       justify-content: center;
       text-align: center;
       overflow: hidden;
+      cursor: zoom-in;
     }
     .p-img img {
       width: 100%;
@@ -353,6 +358,18 @@
       background: #fef2f2;
       color: #991b1b;
       border: 1px solid #fca5a5;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(20, 25, 35, 0.78);
+      color: #ffffff;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      z-index: 2;
+      pointer-events: none;
     }
     .suit-bar {
       display: flex;
@@ -412,6 +429,54 @@
       gap: 6px;
     }
     .p-foot .btn-green { flex: 1; }
+
+    /* Fullscreen Lightbox */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 13, 18, 0.92);
+      z-index: 90;
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-top {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lightbox-stage {
+      width: 100%;
+      max-width: 1100px;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-card-preview {
+      width: 340px;
+      max-width: 100%;
+      height: 360px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
 
     /* Why Choose Strip matching screenshot bottom */
     .why-strip {
@@ -531,7 +596,7 @@
     }
     .order-stage-checks {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-top: 8px;
       align-items: center;
@@ -662,6 +727,22 @@
     </div>
   </footer>
 
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="handleLightboxBackdrop(event)">
+    <div class="lightbox-top">
+      <div>
+        <strong id="lightboxTitle">Full View</strong>
+        <span id="lightboxSub" style="margin-left:10px;font-size:12.5px;color:#e5be73;"></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="lightboxPrevBtn" class="btn btn-light" style="display:none;" onclick="stepLightbox(-1)">Prev</button>
+        <button type="button" id="lightboxNextBtn" class="btn btn-light" style="display:none;" onclick="stepLightbox(1)">Next</button>
+        <button type="button" class="btn btn-gold" onclick="closeLightbox()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage"></div>
+  </div>
+
   <!-- Customer Order Status Drawer -->
   <aside class="cart-panel" id="trackPanel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -761,6 +842,7 @@
     var cart = [];
     var orders = [];
     var fileTargetId = null;
+    var lightboxState = { suitId: null, idx: 0, title: "", sub: "", src: "" };
 
     var abayas = [
       { id: "a1", cat: "Saudi Imports", name: "Royal Saudi Silk Abaya", oldPrice: 15000, price: 12500, sizes: DEFAULT_SIZES.slice(), colours: DEFAULT_COLOURS.slice(), pic: "", inStock: true },
@@ -851,6 +933,10 @@
     }
 
     function normalizeOrder(o) {
+      var stg = o.stage;
+      if (stg !== "completed" && stg !== "packed" && stg !== "received" && stg !== "cancelled") {
+        stg = "packed";
+      }
       return {
         id: String(o.id || ("ORD-" + Math.floor(1000 + Math.random() * 9000))),
         customerName: String(o.customerName || "Customer"),
@@ -860,7 +946,7 @@
         items: Array.isArray(o.items) ? o.items : [],
         total: Number(o.total || 0),
         paid: Boolean(o.paid),
-        stage: (o.stage === "completed" || o.stage === "packed" || o.stage === "received") ? o.stage : "packed",
+        stage: stg,
         createdAt: String(o.createdAt || new Date().toLocaleString())
       };
     }
@@ -974,21 +1060,93 @@
       return html;
     }
 
+    function isRealImageSrc(src) {
+      return Boolean(src && (src.indexOf("data:image/") === 0 || src.indexOf("http") === 0 || src.indexOf("/") !== -1));
+    }
+
     function renderMedia(src, fallbackTitle, fallbackSub, isInStock) {
       var badgeHtml = isInStock !== false
         ? '<span class="stock-badge in">In Stock</span>'
         : '<span class="stock-badge out">Out of Stock</span>';
-      if (src && (src.indexOf("data:image/") === 0 || src.indexOf("http") === 0 || src.indexOf("/") !== -1)) {
-        return badgeHtml + '<img src="' + src + '" alt="' + fallbackTitle + '" />';
+      var zoomHtml = '<span class="zoom-hint">Full Screen</span>';
+      if (isRealImageSrc(src)) {
+        return badgeHtml + zoomHtml + '<img src="' + src + '" alt="' + fallbackTitle + '" />';
       }
       return (
         badgeHtml +
+        zoomHtml +
         '<div class="p-placeholder">' +
           '<div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#d7b46a;">AL NIMRA</div>' +
           '<div style="font-size:15px;font-weight:bold;">' + (src || fallbackTitle) + '</div>' +
           '<div style="font-size:11px;color:#cbd5e1;">' + fallbackSub + '</div>' +
         '</div>'
       );
+    }
+
+    function openSingleLightbox(src, title, sub) {
+      lightboxState = { suitId: null, idx: 0, title: title || "", sub: sub || "", src: src || "" };
+      document.getElementById("lightboxPrevBtn").style.display = "none";
+      document.getElementById("lightboxNextBtn").style.display = "none";
+      paintLightbox();
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function openSuitLightbox(suitId) {
+      var s = suits.find(function (x) { return x.id === suitId; });
+      if (!s) return;
+      var idx = ((s.picIdx || 0) % 12 + 12) % 12;
+      lightboxState = {
+        suitId: suitId,
+        idx: idx,
+        title: s.name,
+        sub: "Picture " + (idx + 1) + " of 12",
+        src: Array.isArray(s.pics) && s.pics[idx] ? s.pics[idx] : ""
+      };
+      document.getElementById("lightboxPrevBtn").style.display = "inline-flex";
+      document.getElementById("lightboxNextBtn").style.display = "inline-flex";
+      paintLightbox();
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function stepLightbox(step) {
+      if (!lightboxState.suitId) return;
+      var s = suits.find(function (x) { return x.id === lightboxState.suitId; });
+      if (!s) return;
+      var nextIdx = ((lightboxState.idx + step) % 12 + 12) % 12;
+      s.picIdx = nextIdx;
+      lightboxState.idx = nextIdx;
+      lightboxState.sub = "Picture " + (nextIdx + 1) + " of 12";
+      lightboxState.src = Array.isArray(s.pics) && s.pics[nextIdx] ? s.pics[nextIdx] : "";
+      paintLightbox();
+      renderAll();
+    }
+
+    function paintLightbox() {
+      document.getElementById("lightboxTitle").textContent = lightboxState.title;
+      document.getElementById("lightboxSub").textContent = lightboxState.sub;
+      var stage = document.getElementById("lightboxStage");
+      if (isRealImageSrc(lightboxState.src)) {
+        stage.innerHTML = '<img src="' + lightboxState.src + '" alt="' + lightboxState.title + '" />';
+      } else {
+        stage.innerHTML =
+          '<div class="lightbox-card-preview">' +
+            '<div class="p-placeholder">' +
+              '<div style="font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#d7b46a;">AL NIMRA</div>' +
+              '<div style="font-size:20px;font-weight:bold;">' + (lightboxState.src || lightboxState.title) + '</div>' +
+              '<div style="font-size:13px;color:#cbd5e1;">' + lightboxState.sub + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    function handleLightboxBackdrop(e) {
+      if (e.target && e.target.id === "lightboxModal") {
+        closeLightbox();
+      }
     }
 
     function pickFilter(cat, el) {
@@ -1023,7 +1181,7 @@
           var waLabel = avail ? "Quick Order on WhatsApp" : "Out of Stock";
           return (
             '<article class="p-card">' +
-              '<div class="p-img">' + renderMedia(item.pic, item.name, szList.join(" · "), avail) + '</div>' +
+              '<div class="p-img" title="Click for Full Screen" onclick="openSingleLightbox(\'' + (item.pic || "").replace(/'/g, "\\'") + '\', \'' + item.name.replace(/'/g, "\\'") + '\', \'' + szList.join(" · ").replace(/'/g, "\\'") + '\')">' + renderMedia(item.pic, item.name, szList.join(" · "), avail) + '</div>' +
               '<div class="p-body">' +
                 '<div class="p-title">' + item.name + '</div>' +
                 '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
@@ -1053,7 +1211,7 @@
           var waLabel = avail ? "Quick Order on WhatsApp" : "Out of Stock";
           return (
             '<article class="p-card">' +
-              '<div class="p-img">' + renderMedia(curPic, suit.name, "Suit Picture " + (idx + 1) + " of 12", avail) + '</div>' +
+              '<div class="p-img" title="Click for Full Screen" onclick="openSuitLightbox(\'' + suit.id + '\')">' + renderMedia(curPic, suit.name, "Suit Picture " + (idx + 1) + " of 12", avail) + '</div>' +
               '<div class="suit-bar">' +
                 '<button class="btn btn-light" style="padding:3px 8px;font-size:11px;" onclick="cycleSuit(\'' + suit.id + '\', -1)">Prev</button>' +
                 '<span><strong>Pic ' + (idx + 1) + ' / 12</strong></span>' +
@@ -1085,7 +1243,7 @@
           var waLabel = avail ? "Quick Order on WhatsApp" : "Out of Stock";
           return (
             '<article class="p-card">' +
-              '<div class="p-img">' + renderMedia(cap.pic, cap.name, "Hijab Cap", avail) + '</div>' +
+              '<div class="p-img" title="Click for Full Screen" onclick="openSingleLightbox(\'' + (cap.pic || "").replace(/'/g, "\\'") + '\', \'' + cap.name.replace(/'/g, "\\'") + '\', \'Hijab Cap\')">' + renderMedia(cap.pic, cap.name, "Hijab Cap", avail) + '</div>' +
               '<div class="p-body">' +
                 '<div class="p-title">' + cap.name + '</div>' +
                 '<div class="p-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
@@ -1181,6 +1339,7 @@
     function closeTrack() { document.getElementById("trackPanel").classList.remove("open"); }
 
     function formatStageLabel(stage) {
+      if (stage === "cancelled") return "Order Cancelled ❌";
       if (stage === "completed") return "Order Completed ✓";
       if (stage === "received") return "Received ✓";
       return "Order Packed ✓";
@@ -1446,10 +1605,11 @@
         var itemsText = (o.items || []).map(function (it) {
           return it.name + " (" + it.info + ") - Rs. " + Number(it.price || 0).toLocaleString();
         }).join(", ");
+        var isCancelled = o.stage === "cancelled";
         return (
           '<div class="order-manage-card">' +
             '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
-              '<div><strong>' + o.id + '</strong> &middot; ' + o.customerName + (o.phone ? ' (' + o.phone + ')' : '') + ' &middot; <strong>Rs. ' + Number(o.total).toLocaleString() + ' PKR</strong></div>' +
+              '<div><strong>' + o.id + '</strong> &middot; ' + o.customerName + (o.phone ? ' (' + o.phone + ')' : '') + ' &middot; <strong>Rs. ' + Number(o.total).toLocaleString() + ' PKR</strong> &middot; <span style="font-weight:700;">' + formatStageLabel(o.stage) + '</span></div>' +
               '<div style="color:#5f6878;font-size:11.5px;">' + o.createdAt + '</div>' +
             '</div>' +
             (o.address ? '<div style="margin-top:3px;">Address: ' + o.address + ' &middot; Method: ' + o.paymentMethod + '</div>' : '<div style="margin-top:3px;">Method: ' + o.paymentMethod + '</div>') +
@@ -1460,6 +1620,10 @@
               '<label><input type="checkbox"' + (o.stage === 'completed' ? ' checked' : '') + ' onchange="setOrderStage(' + idx + ', \'completed\')" /> Order Completed ✓</label>' +
               '<label><input type="checkbox"' + (o.stage === 'packed' ? ' checked' : '') + ' onchange="setOrderStage(' + idx + ', \'packed\')" /> Order Packed ✓</label>' +
               '<label><input type="checkbox"' + (o.stage === 'received' ? ' checked' : '') + ' onchange="setOrderStage(' + idx + ', \'received\')" /> Received ✓</label>' +
+              '<span style="margin-left:auto;display:inline-flex;gap:6px;">' +
+                '<button type="button" class="btn btn-warn" style="padding:4px 9px;font-size:11.5px;" onclick="cancelOwnerOrder(' + idx + ')">' + (isCancelled ? 'Cancelled' : 'Cancel Order') + '</button>' +
+                '<button type="button" class="btn btn-danger" style="padding:4px 9px;font-size:11.5px;" onclick="deleteOwnerOrder(' + idx + ')">Delete</button>' +
+              '</span>' +
             '</div>' +
           '</div>'
         );
@@ -1480,6 +1644,21 @@
       paintOwnerOrders();
     }
 
+    function cancelOwnerOrder(idx) {
+      if (!orders[idx]) return;
+      orders[idx].stage = "cancelled";
+      persistSaved();
+      paintOwnerOrders();
+    }
+
+    function deleteOwnerOrder(idx) {
+      if (!orders[idx]) return;
+      if (!confirm("Delete order " + orders[idx].id + "?")) return;
+      orders.splice(idx, 1);
+      persistSaved();
+      paintOwnerOrders();
+    }
+
     function resetStoreData() {
       safeRemoveStorage(STORE_KEY);
       location.reload();
@@ -1496,6 +1675,9 @@
     });
 
     function handleOwnerShortcut(e) {
+      if (e.key === "Escape") {
+        closeLightbox();
+      }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || "").toLowerCase() === "o") {
         e.preventDefault();
         openOwner();
